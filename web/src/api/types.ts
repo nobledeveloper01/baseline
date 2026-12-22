@@ -288,6 +288,16 @@ export interface RoleOption {
   description: string;
 }
 
+export interface AdoptionPage {
+  adoptions: ControlAdoption[];
+  summary: Dashboard["coverage"];
+  categories: { name: string; count: number }[];
+  page: number;
+  pages: number;
+  total: number;
+  per_page: number;
+}
+
 export interface UserPage {
   users: ManagedUser[];
   page: number;

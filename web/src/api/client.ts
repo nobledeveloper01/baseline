@@ -1,4 +1,5 @@
 import type {
+  AdoptionPage,
   AuditPage,
   ChainStatus,
   ControlAdoption,
@@ -118,13 +119,15 @@ export const api = {
       body: JSON.stringify({ risk }),
     }),
 
-  adoptions: (params: { framework?: string; status?: string } = {}) => {
-    const q = new URLSearchParams(
-      Object.entries(params).filter(([, v]) => v) as [string, string][],
-    );
-    return request<{ adoptions: ControlAdoption[]; summary: Dashboard["coverage"] }>(
-      `/control_adoptions${q.size ? `?${q}` : ""}`,
-    );
+  adoptions: (
+    params: { framework?: string; status?: string; category?: string; page?: number } = {},
+  ) => {
+    const q = new URLSearchParams();
+    if (params.framework) q.set("framework", params.framework);
+    if (params.status) q.set("status", params.status);
+    if (params.category) q.set("category", params.category);
+    if (params.page && params.page > 1) q.set("page", String(params.page));
+    return request<AdoptionPage>(`/control_adoptions${q.size ? `?${q}` : ""}`);
   },
 
   updateAdoption: (id: number, control_adoption: Record<string, unknown>) =>

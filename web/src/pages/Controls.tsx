@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { Badge, YesNo } from "../components/Badge";
 import { useAuth } from "../auth/AuthContext";
+import { Pager } from "../components/Pager";
 import { Guidance } from "../components/Guidance";
 import type { AdoptionStatus, ControlAdoption } from "../api/types";
 
@@ -24,15 +25,36 @@ export function Controls() {
   const [framework, setFramework] = useState("");
   const [status, setStatus] = useState("");
   const [category, setCategory] = useState("");
+  const [page, setPage] = useState(1);
+
+  // Any change of filter means a different list, so page 1 is the only
+  // sensible place to land. Staying on page 7 of a list that now has two is
+  // how a filter looks broken.
+  const refilter = (fn: () => void) => { fn(); setPage(1); setOpenId(null); };
   // Which control's guidance is open. One at a time: a page with everything
   // expanded is the same as a page with nothing expanded.
   const [openId, setOpenId] = useState<number | null>(null);
 
   const frameworks = useQuery({ queryKey: ["frameworks"], queryFn: api.frameworks });
   const { data, isLoading } = useQuery({
-    queryKey: ["adoptions", framework, status],
-    queryFn: () => api.adoptions({ framework: framework || undefined,
-                                   status: status || undefined }),
+    queryKey: ["adoptions", framework, status, category, page],
+    queryFn: () => api.adoptions({
+      framework: framework || undefined,
+      status: status || undefined,
+      category: category || undefined,
+      page,
+    }),
+    // Keeps the previous page on screen while the next one loads, instead of
+    // collapsing the table to a spinner on every click — but only when the
+    // page is what changed. Holding the old data through a *filter* change
+    // showed every framework's categories for a moment after picking one
+    // framework, which is the wall of chips this screen exists to avoid.
+    placeholderData: (previous, previousQuery) => {
+      const key = previousQuery?.queryKey as unknown[] | undefined;
+      const sameFilters =
+        key?.[1] === framework && key?.[2] === status && key?.[3] === category;
+      return sameFilters ? previous : undefined;
+    },
   });
 
   const update = useMutation({
@@ -46,23 +68,29 @@ export function Controls() {
 
   const adoptions = useMemo(() => data?.adoptions ?? [], [data]);
 
-  // Categories are derived from what is actually loaded rather than hardcoded,
-  // because each framework names its own: ISO has four themes, CIS has
-  // eighteen control families, NIST has its functions. Counts are shown so a
-  // reader can see the shape of the work before choosing a slice.
-  const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const a of adoptions) {
-      const c = a.control.category;
-      if (c) counts.set(c, (counts.get(c) ?? 0) + 1);
-    }
-    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [adoptions]);
+  // Counted by the server over the whole framework, not over this page, and
+  // not narrowed by the category already chosen: the counts are there so a
+  // reader can see the shape of the work before picking a slice, which needs
+  // the other slices to still be visible beside it.
+  //
+  // Each framework names its own categories — ISO has four themes, CIS
+  // eighteen control families, NIST its functions — so they are never
+  // hardcoded.
+  const categories = data?.categories ?? [];
 
-  const visible = useMemo(
-    () => (category ? adoptions.filter((a) => a.control.category === category) : adoptions),
-    [adoptions, category],
-  );
+  // Filtering happens in the database now. Filtering here as well would
+  // filter the page rather than the list, which looks identical until the
+  // list is longer than a page.
+  const visible = adoptions;
+
+  // How many controls the group holds in total, not how many of them landed
+  // on this page. "CISV8 · 50" under a heading would otherwise read as the
+  // size of the framework, when it is the size of the slice of it currently
+  // on screen, and CISV8 has 153.
+  const groupTotal = (name: string) =>
+    framework
+      ? categories.find((c) => c.name === name)?.count
+      : frameworks.data?.frameworks.find((f) => f.code === name)?.control_count;
 
   // With no category selected the rows are grouped under headings instead of
   // being run together, which is the complaint that prompted this: a flat
@@ -117,12 +145,12 @@ export function Controls() {
       <div className="segmented" role="group" aria-label="Filter by framework"
            style={{ marginBottom: 10 }}>
         <button aria-pressed={framework === ""}
-                onClick={() => { setFramework(""); setCategory(""); }}>
+                onClick={() => refilter(() => { setFramework(""); setCategory(""); })}>
           All frameworks
         </button>
         {frameworks.data?.frameworks.map((f) => (
           <button key={f.code} aria-pressed={framework === f.code}
-                  onClick={() => { setFramework(f.code); setCategory(""); }}>
+                  onClick={() => refilter(() => { setFramework(f.code); setCategory(""); })}>
             {f.name}
           </button>
         ))}
@@ -131,21 +159,26 @@ export function Controls() {
       {framework !== "" && categories.length > 1 && (
         <div className="segmented" role="group" aria-label="Filter by category"
              style={{ marginBottom: 12 }}>
-          <button aria-pressed={category === ""} onClick={() => setCategory("")}>
+          <button aria-pressed={category === ""}
+                  onClick={() => refilter(() => setCategory(""))}>
             All
-            <span className="count">{adoptions.length}</span>
+            <span className="count">
+              {categories.reduce((sum, c) => sum + c.count, 0)}
+            </span>
           </button>
-          {categories.map(([c, n]) => (
-            <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>
-              {shorten(c)}
-              <span className="count">{n}</span>
+          {categories.map((c) => (
+            <button key={c.name} aria-pressed={category === c.name}
+                    onClick={() => refilter(() => setCategory(c.name))}>
+              {shorten(c.name)}
+              <span className="count">{c.count}</span>
             </button>
           ))}
         </div>
       )}
 
       <div className="toolbar">
-        <select value={status} onChange={(e) => setStatus(e.target.value)}
+        <select value={status}
+          onChange={(e) => refilter(() => setStatus(e.target.value))}
           aria-label="Filter by status">
           <option value="">Any status</option>
           {STATUSES.map((s) => (
@@ -153,9 +186,7 @@ export function Controls() {
           ))}
         </select>
         <span className="muted" style={{ fontSize: "var(--t-xs)" }}>
-          {visible.length === adoptions.length
-            ? `${visible.length} controls`
-            : `${visible.length} of ${adoptions.length} shown`}
+          {data ? `${data.total.toLocaleString()} controls` : "…"}
         </span>
       </div>
 
@@ -178,7 +209,10 @@ export function Controls() {
                 <Fragment key={groupName || "all"}>
                   {groupName && (
                     <tr className="groupheader">
-                      <td colSpan={5}>{shorten(groupName)} · {rows.length}</td>
+                      <td colSpan={5}>
+                        {shorten(groupName)}
+                        {groupTotal(groupName) != null && ` · ${groupTotal(groupName)}`}
+                      </td>
                     </tr>
                   )}
                   {rows.map((a) => (
@@ -260,6 +294,11 @@ export function Controls() {
           <div className="state">No controls match those filters.</div>
         )}
       </div>
+
+      {data && (
+        <Pager page={data.page} pages={data.pages} total={data.total}
+               perPage={data.per_page} label="controls" onPage={setPage} />
+      )}
     </>
   );
 }

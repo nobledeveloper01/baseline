@@ -237,6 +237,27 @@ Paging is by sequence rather than offset. The sequence is already monotonic
 per tenant, so a cursor cannot skip or repeat an entry while new ones are
 being appended underneath a reader.
 
+### Long lists
+
+The controls list is 413 rows across four catalogues, so it is paged in the
+database rather than in the browser. Three things had to move with it, and
+each would have been a plausible-looking bug on its own:
+
+- **The coverage figures** follow every filter and never the page. Computed
+  from the page, they would change as a reader turned pages, which reads as
+  the numbers being wrong rather than as them meaning something else.
+- **The category counts** are counted over the framework *before* a category
+  is chosen, so the slices a reader did not pick are still there to compare
+  against. Counted after, each chip would show its own size and nothing else.
+- **The group headings** count the group, not the rows of it that landed on
+  this page — otherwise "CISV8 · 50" reads as the size of a framework that
+  actually holds 153.
+
+Paging is by catalogue order, stated explicitly in the query. Sorted as text,
+A.10 comes before A.9 and 1.10 before 1.2. Offset paging with no ORDER BY is
+undefined: it works until the planner changes its mind, and then a control
+goes missing between two pages and nobody finds out until an audit.
+
 ### Licensing
 
 Baseline is sold to run on the customer's own infrastructure, so it has to be
