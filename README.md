@@ -219,6 +219,24 @@ A deactivated account fails sign-in with the same message as a wrong
 password. Saying "this account was disabled" confirms the address belongs to
 a real person at a real organisation.
 
+### Reading the log
+
+The **Audit log** screen is readable by every role, auditors included. A
+tamper-evident record that the audited party could keep to themselves would
+be worth very little.
+
+It states the chain's verdict before the table rather than below it, because
+that is what a reader came for, and it says plainly what the chain does and
+does not prove: it detects tampering, it does not prevent it. Altering a row
+with raw SQL — behind the model, as someone with database access would —
+turns the banner red and names the entry where the digests stop agreeing.
+That path is covered by a test, so the screen cannot quietly degrade into one
+that only ever shows a reassuring green tick.
+
+Paging is by sequence rather than offset. The sequence is already monotonic
+per tenant, so a cursor cannot skip or repeat an entry while new ones are
+being appended underneath a reader.
+
 ## What is worth looking at
 
 **Collection that fails loudly**

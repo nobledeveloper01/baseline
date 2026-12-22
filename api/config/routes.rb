@@ -15,6 +15,7 @@ Rails.application.routes.draw do
       get "dashboard", to: "dashboard#show"
       get "coverage/period", to: "coverage#period"
       get "controls/leverage", to: "controls#leverage"
+      get "audit", to: "audit#index"
       get "audit/verify", to: "audit#verify"
 
       # ISO 27001 as a whole: the control catalogue plus the management

@@ -7,6 +7,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { Controls } from "./pages/Controls";
 import { Admin } from "./pages/Admin";
 import { Account } from "./pages/Account";
+import { AuditLog } from "./pages/AuditLog";
 import { Risks } from "./pages/Risks";
 import { EvidencePage } from "./pages/EvidencePage";
 import { Readiness } from "./pages/Readiness";
@@ -33,6 +34,7 @@ function Routed() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="audit" element={<AuditLog />} />
         <Route path="account" element={<Account />} />
         <Route path="admin" element={<Admin />} />
         <Route path="controls" element={<Controls />} />

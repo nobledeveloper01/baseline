@@ -1,4 +1,6 @@
 import type {
+  AuditPage,
+  ChainStatus,
   ControlAdoption,
   Dashboard,
   Evidence,
@@ -129,6 +131,17 @@ export const api = {
     );
     return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
   },
+
+  audit: (params: Record<string, string | number | undefined> = {}) => {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== "") q.set(k, String(v));
+    });
+    const qs = q.toString();
+    return request<AuditPage>(`/audit${qs ? `?${qs}` : ""}`);
+  },
+
+  verifyChain: () => request<ChainStatus>("/audit/verify"),
 
   changePassword: (current: string, replacement: string) =>
     request<{ token: string }>("/password", {

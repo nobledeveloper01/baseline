@@ -287,3 +287,34 @@ export interface RoleOption {
   value: Role;
   description: string;
 }
+
+export interface AuditEntry {
+  sequence: number;
+  action: string;
+  actor: string | null;
+  subject_type: string;
+  subject_id: number;
+  changeset: Record<string, unknown>;
+  occurred_at: string;
+  digest: string | null;
+  previous_digest: string | null;
+}
+
+export interface AuditPage {
+  events: AuditEntry[];
+  total: number;
+  next_before: number | null;
+  actions: string[];
+  actors: { id: number; name: string }[];
+}
+
+export type ChainStatus =
+  | { intact: true; events_checked: number; head: string | null }
+  | {
+      intact: false;
+      reason: string;
+      broken_at_sequence: number;
+      event_id: number;
+      action: string;
+      detail: string;
+    };

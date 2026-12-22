@@ -29,6 +29,7 @@ const NAV = [
       { to: "/evidence", label: "Evidence" },
       { to: "/sources", label: "Evidence sources" },
       { to: "/risks", label: "Risks" },
+      { to: "/audit", label: "Audit log" },
     ],
   },
 ];
