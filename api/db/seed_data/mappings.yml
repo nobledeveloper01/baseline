@@ -1,0 +1,36 @@
+# Crosswalk between frameworks.
+#
+# Entered in one direction only; Control#equivalents reads it both ways. The
+# relation matters: "partial" means the target covers some but not all of the
+# source's intent, and treating those as equivalent is how a programme ends up
+# claiming coverage it does not have.
+- { source: "ISO27001:A.5.15", target: "SOC2:CC6.1",    relation: equivalent }
+- { source: "ISO27001:A.5.16", target: "NISTCSF:PR.AA-01", relation: equivalent }
+- { source: "ISO27001:A.5.16", target: "CISV8:5.1",     relation: partial }
+- { source: "ISO27001:A.5.18", target: "SOC2:CC6.3",    relation: partial }
+- { source: "ISO27001:A.5.18", target: "CISV8:6.2",     relation: equivalent }
+- { source: "ISO27001:A.5.9",  target: "CISV8:1.1",     relation: partial }
+- { source: "ISO27001:A.5.9",  target: "NISTCSF:ID.AM-01", relation: partial }
+- { source: "ISO27001:A.8.2",  target: "NISTCSF:PR.AA-05", relation: equivalent }
+- { source: "ISO27001:A.8.5",  target: "SOC2:CC6.2",    relation: partial }
+- { source: "ISO27001:A.8.7",  target: "SOC2:CC6.8",    relation: equivalent }
+- { source: "ISO27001:A.8.7",  target: "CISV8:10.1",    relation: equivalent }
+- { source: "ISO27001:A.8.8",  target: "NISTCSF:ID.RA-01", relation: equivalent }
+- { source: "ISO27001:A.8.8",  target: "CISV8:7.1",     relation: equivalent }
+- { source: "ISO27001:A.8.8",  target: "SOC2:CC7.1",    relation: partial }
+- { source: "ISO27001:A.8.9",  target: "NISTCSF:PR.PS-01", relation: equivalent }
+- { source: "ISO27001:A.8.9",  target: "CISV8:4.1",     relation: equivalent }
+- { source: "ISO27001:A.8.13", target: "CISV8:11.1",    relation: equivalent }
+- { source: "ISO27001:A.8.13", target: "NISTCSF:RC.RP-01", relation: partial }
+- { source: "ISO27001:A.8.15", target: "CISV8:8.1",     relation: equivalent }
+- { source: "ISO27001:A.8.16", target: "SOC2:CC7.2",    relation: equivalent }
+- { source: "ISO27001:A.8.16", target: "NISTCSF:DE.CM-01", relation: partial }
+- { source: "ISO27001:A.8.24", target: "NISTCSF:PR.DS-01", relation: partial }
+- { source: "ISO27001:A.8.24", target: "CISV8:3.11",    relation: partial }
+- { source: "ISO27001:A.8.25", target: "CISV8:16.1",    relation: equivalent }
+- { source: "ISO27001:A.8.25", target: "SOC2:CC8.1",    relation: partial }
+- { source: "ISO27001:A.5.24", target: "NISTCSF:RS.MA-01", relation: partial }
+- { source: "ISO27001:A.5.24", target: "CISV8:17.1",    relation: partial }
+- { source: "ISO27001:A.5.24", target: "SOC2:CC7.3",    relation: equivalent }
+- { source: "ISO27001:A.5.30", target: "SOC2:CC9.1",    relation: partial }
+- { source: "ISO27001:A.5.12", target: "CISV8:3.1",     relation: partial }

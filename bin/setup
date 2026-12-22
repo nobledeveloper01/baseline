@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Local setup without Docker. Assumes Ruby, Node and a running PostgreSQL.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> API"
+cd api
+bundle install
+bundle exec rails db:prepare
+cd ..
+
+echo "==> Web"
+cd web
+npm install
+cd ..
+
+cat <<'MSG'
+
+Ready. In two terminals:
+
+  cd api && bundle exec rails server -p 3999
+  cd web && npm run dev
+
+Then open http://localhost:5173 and sign in with any seeded account
+(password123):
+
+  admin@northwind-health.test     full access
+  auditor@northwind-health.test   read only
+  admin@kestrel-payments.test     a second tenant, to see the isolation
+MSG

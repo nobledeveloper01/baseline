@@ -1,0 +1,26 @@
+code: SOC2
+name: SOC 2 Trust Services Criteria
+version: "2017 (rev. 2022)"
+authority: AICPA
+description: >
+  The common criteria (CC series) that every SOC 2 engagement covers,
+  regardless of which additional trust services categories are in scope.
+controls:
+  - { code: CC1.1, category: Control Environment,            title: "Demonstrates commitment to integrity and ethical values" }
+  - { code: CC1.3, category: Control Environment,            title: "Establishes structure, authority and responsibility" }
+  - { code: CC2.1, category: Communication and Information,  title: "Obtains or generates relevant, quality information" }
+  - { code: CC3.2, category: Risk Assessment,                title: "Identifies and analyses risk to the achievement of objectives" }
+  - { code: CC3.4, category: Risk Assessment,                title: "Identifies and assesses changes that could affect internal control" }
+  - { code: CC4.1, category: Monitoring Activities,          title: "Selects, develops and performs ongoing evaluations" }
+  - { code: CC6.1, category: Logical and Physical Access,    title: "Restricts logical access to information assets" }
+  - { code: CC6.2, category: Logical and Physical Access,    title: "Registers and authorises new internal and external users" }
+  - { code: CC6.3, category: Logical and Physical Access,    title: "Removes access when no longer required" }
+  - { code: CC6.6, category: Logical and Physical Access,    title: "Implements boundary protection measures" }
+  - { code: CC6.7, category: Logical and Physical Access,    title: "Restricts the transmission and movement of information" }
+  - { code: CC6.8, category: Logical and Physical Access,    title: "Prevents or detects unauthorised or malicious software" }
+  - { code: CC7.1, category: System Operations,              title: "Detects and monitors configuration changes and vulnerabilities" }
+  - { code: CC7.2, category: System Operations,              title: "Monitors system components for anomalies" }
+  - { code: CC7.3, category: System Operations,              title: "Evaluates security events and responds to incidents" }
+  - { code: CC7.5, category: System Operations,              title: "Recovers from identified security incidents" }
+  - { code: CC8.1, category: Change Management,              title: "Authorises, designs, tests and approves changes" }
+  - { code: CC9.1, category: Risk Mitigation,                title: "Identifies and mitigates risks from business disruptions" }

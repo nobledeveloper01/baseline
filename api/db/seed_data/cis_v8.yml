@@ -1,0 +1,23 @@
+code: CISV8
+name: CIS Critical Security Controls
+version: "8"
+authority: Center for Internet Security
+description: >
+  The CIS Controls are ordered by implementation priority rather than by
+  theme, which makes them useful as a sequencing guide for a programme that
+  has to start somewhere.
+controls:
+  - { code: "1.1",  category: Enterprise Asset Inventory,   title: "Establish and maintain a detailed enterprise asset inventory" }
+  - { code: "2.1",  category: Software Asset Inventory,     title: "Establish and maintain a software inventory" }
+  - { code: "3.1",  category: Data Protection,              title: "Establish and maintain a data management process" }
+  - { code: "3.11", category: Data Protection,              title: "Encrypt sensitive data at rest" }
+  - { code: "4.1",  category: Secure Configuration,         title: "Establish and maintain a secure configuration process" }
+  - { code: "5.1",  category: Account Management,           title: "Establish and maintain an inventory of accounts" }
+  - { code: "6.1",  category: Access Control Management,    title: "Establish an access granting process" }
+  - { code: "6.2",  category: Access Control Management,    title: "Establish an access revoking process" }
+  - { code: "7.1",  category: Vulnerability Management,     title: "Establish and maintain a vulnerability management process" }
+  - { code: "8.1",  category: Audit Log Management,         title: "Establish and maintain an audit log management process" }
+  - { code: "10.1", category: Malware Defences,             title: "Deploy and maintain anti-malware software" }
+  - { code: "11.1", category: Data Recovery,                title: "Establish and maintain a data recovery process" }
+  - { code: "16.1", category: Application Software Security, title: "Establish and maintain a secure application development process" }
+  - { code: "17.1", category: Incident Response Management, title: "Designate personnel to manage incident handling" }

@@ -1,0 +1,147 @@
+import type {
+  Dashboard, Risk, ControlAdoption, Evidence, FrameworkSummary, SessionUser,
+} from "./types";
+
+const BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:3999";
+
+const TOKEN_KEY = "baseline.token";
+const USER_KEY = "baseline.user";
+
+export class ApiError extends Error {
+  // Fields are declared and assigned explicitly rather than as constructor
+  // parameter properties: this project builds with `erasableSyntaxOnly`, so
+  // TypeScript syntax that emits runtime code is not available.
+  readonly status: number;
+  readonly details?: Record<string, string[]>;
+
+  constructor(
+    status: number,
+    message: string,
+    details?: Record<string, string[]>,
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.details = details;
+  }
+}
+
+export const token = {
+  get: () => localStorage.getItem(TOKEN_KEY),
+  set: (t: string) => localStorage.setItem(TOKEN_KEY, t),
+  clear: () => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  },
+};
+
+export const storedUser = {
+  get: (): SessionUser | null => {
+    const raw = localStorage.getItem(USER_KEY);
+    return raw ? (JSON.parse(raw) as SessionUser) : null;
+  },
+  set: (u: SessionUser) => localStorage.setItem(USER_KEY, JSON.stringify(u)),
+};
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const bearer = token.get();
+  const res = await fetch(`${BASE}/api/v1${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
+      ...init.headers,
+    },
+  });
+
+  if (res.status === 401) {
+    // The token is gone or expired. Clearing it here means every caller does
+    // not have to handle re-authentication separately.
+    token.clear();
+    throw new ApiError(401, "Your session has expired. Sign in again.");
+  }
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new ApiError(res.status, body.error ?? res.statusText, body.details);
+  }
+
+  return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+}
+
+export const api = {
+  login: (tenant: string, email: string, password: string) =>
+    request<{ token: string; user: SessionUser }>("/sessions", {
+      method: "POST",
+      body: JSON.stringify({ tenant, email, password }),
+    }),
+
+  dashboard: () => request<Dashboard>("/dashboard"),
+
+  risks: (params: { status?: string; above?: number } = {}) => {
+    const q = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v != null)
+        .map(([k, v]) => [k, String(v)]),
+    );
+    return request<{ risks: Risk[] }>(`/risks${q.size ? `?${q}` : ""}`);
+  },
+
+  risk: (id: number) => request<{ risk: Risk }>(`/risks/${id}`),
+
+  createRisk: (risk: Partial<Risk> & { title: string }, controlIds: number[] = []) =>
+    request<{ risk: Risk }>("/risks", {
+      method: "POST",
+      body: JSON.stringify({ risk, control_adoption_ids: controlIds }),
+    }),
+
+  updateRisk: (id: number, risk: Record<string, unknown>) =>
+    request<{ risk: Risk }>(`/risks/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ risk }),
+    }),
+
+  adoptions: (params: { framework?: string; status?: string } = {}) => {
+    const q = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v) as [string, string][],
+    );
+    return request<{ adoptions: ControlAdoption[]; summary: Dashboard["coverage"] }>(
+      `/control_adoptions${q.size ? `?${q}` : ""}`,
+    );
+  },
+
+  updateAdoption: (id: number, control_adoption: Record<string, unknown>) =>
+    request<{ adoption: ControlAdoption }>(`/control_adoptions/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ control_adoption }),
+    }),
+
+  evidences: (params: { live?: boolean; expiring_within?: number } = {}) => {
+    const q = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v != null)
+        .map(([k, v]) => [k, String(v)]),
+    );
+    return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
+  },
+
+  frameworks: () => request<{ frameworks: FrameworkSummary[] }>("/frameworks"),
+};
+
+export const iso = {
+  readiness: () => request<import("./types").Readiness>("/iso/readiness"),
+  soa: () => request<import("./types").Soa>("/iso/soa"),
+  clauses: () =>
+    request<{ clauses: import("./types").Clause[] }>("/iso/clauses"),
+  updateClause: (code: string, status: string) =>
+    request<{ code: string; status: string }>(`/iso/clauses/${code}`, {
+      method: "PATCH",
+      body: JSON.stringify({ clause_adoption: { status } }),
+    }),
+};
+
+export const connectors = {
+  list: () =>
+    request<{
+      connectors: import("./types").ConnectorSummary[];
+      stale_count: number;
+    }>("/connectors"),
+};

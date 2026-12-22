@@ -1,0 +1,26 @@
+module Api
+  module V1
+    class SessionsController < ApplicationController
+      skip_before_action :authenticate!, only: :create
+
+      def create
+        tenant = Tenant.find_by(slug: params[:tenant])
+        user = tenant && User.find_by(tenant_id: tenant.id,
+                                      email: params[:email].to_s.downcase)
+
+        # One message for every failure mode. Distinguishing "no such tenant"
+        # from "no such user" from "wrong password" tells an attacker which
+        # organisations exist and who works there.
+        if user&.authenticate(params[:password])
+          render json: {
+            token: AuthToken.issue(user),
+            user: { id: user.id, name: user.name, email: user.email,
+                    role: user.role, tenant: tenant.slug }
+          }
+        else
+          render json: { error: "invalid_credentials" }, status: :unauthorized
+        end
+      end
+    end
+  end
+end

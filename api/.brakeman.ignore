@@ -1,0 +1,4 @@
+{
+  "ignored_warnings": [],
+  "note": "Nothing ignored. The Ruby2Shell advisory against .ruby-version is a real finding about the interpreter version, not a false positive: it clears when the pinned Ruby is 4.0.10 or later."
+}

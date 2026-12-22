@@ -1,0 +1,41 @@
+code: ISO27001
+name: ISO/IEC 27001 Annex A
+version: "2022"
+authority: International Organization for Standardization
+description: >
+  Annex A of ISO/IEC 27001:2022 lists 93 controls across four themes. This
+  catalogue carries a working subset covering the themes most often in scope
+  for a SaaS assessment.
+controls:
+  - { code: A.5.1,  category: Organizational, title: "Policies for information security" }
+  - { code: A.5.2,  category: Organizational, title: "Information security roles and responsibilities" }
+  - { code: A.5.7,  category: Organizational, title: "Threat intelligence" }
+  - { code: A.5.9,  category: Organizational, title: "Inventory of information and other associated assets" }
+  - { code: A.5.10, category: Organizational, title: "Acceptable use of information and other associated assets" }
+  - { code: A.5.12, category: Organizational, title: "Classification of information" }
+  - { code: A.5.15, category: Organizational, title: "Access control" }
+  - { code: A.5.16, category: Organizational, title: "Identity management" }
+  - { code: A.5.17, category: Organizational, title: "Authentication information" }
+  - { code: A.5.18, category: Organizational, title: "Access rights" }
+  - { code: A.5.23, category: Organizational, title: "Information security for use of cloud services" }
+  - { code: A.5.24, category: Organizational, title: "Information security incident management planning and preparation" }
+  - { code: A.5.30, category: Organizational, title: "ICT readiness for business continuity" }
+  - { code: A.6.3,  category: People,         title: "Information security awareness, education and training" }
+  - { code: A.6.5,  category: People,         title: "Responsibilities after termination or change of employment" }
+  - { code: A.7.4,  category: Physical,       title: "Physical security monitoring" }
+  - { code: A.8.1,  category: Technological,  title: "User endpoint devices" }
+  - { code: A.8.2,  category: Technological,  title: "Privileged access rights" }
+  - { code: A.8.5,  category: Technological,  title: "Secure authentication" }
+  - { code: A.8.7,  category: Technological,  title: "Protection against malware" }
+  - { code: A.8.8,  category: Technological,  title: "Management of technical vulnerabilities" }
+  - { code: A.8.9,  category: Technological,  title: "Configuration management" }
+  - { code: A.8.12, category: Technological,  title: "Data leakage prevention" }
+  - { code: A.8.13, category: Technological,  title: "Information backup" }
+  - { code: A.8.15, category: Technological,  title: "Logging" }
+  - { code: A.8.16, category: Technological,  title: "Monitoring activities" }
+  - { code: A.8.24, category: Technological,  title: "Use of cryptography" }
+  - { code: A.8.25, category: Technological,  title: "Secure development life cycle" }
+  - { code: A.8.26, category: Technological,  title: "Application security requirements" }
+  - { code: A.8.28, category: Technological,  title: "Secure coding" }
+  - { code: A.8.29, category: Technological,  title: "Security testing in development and acceptance" }
+  - { code: A.8.31, category: Technological,  title: "Separation of development, test and production environments" }

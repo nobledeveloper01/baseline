@@ -1,0 +1,24 @@
+code: NISTCSF
+name: NIST Cybersecurity Framework
+version: "2.0"
+authority: National Institute of Standards and Technology
+description: >
+  CSF 2.0 organises outcomes under six functions. Govern (GV) was added in
+  2.0 and is the function most often missing from programmes built against
+  the 1.1 catalogue.
+controls:
+  - { code: GV.OC-01, category: Govern,   title: "The organisational mission is understood and informs risk management" }
+  - { code: GV.RM-01, category: Govern,   title: "Risk management objectives are established and agreed by stakeholders" }
+  - { code: GV.SC-01, category: Govern,   title: "A supply chain risk management programme is established and agreed" }
+  - { code: ID.AM-01, category: Identify, title: "Inventories of hardware managed by the organisation are maintained" }
+  - { code: ID.AM-02, category: Identify, title: "Inventories of software, services and systems are maintained" }
+  - { code: ID.RA-01, category: Identify, title: "Vulnerabilities in assets are identified, validated and recorded" }
+  - { code: PR.AA-01, category: Protect,  title: "Identities and credentials are managed for authorised users and services" }
+  - { code: PR.AA-05, category: Protect,  title: "Access permissions enforce least privilege and separation of duties" }
+  - { code: PR.DS-01, category: Protect,  title: "The confidentiality, integrity and availability of data at rest are protected" }
+  - { code: PR.DS-02, category: Protect,  title: "The confidentiality, integrity and availability of data in transit are protected" }
+  - { code: PR.PS-01, category: Protect,  title: "Configuration management practices are established and applied" }
+  - { code: DE.CM-01, category: Detect,   title: "Networks and network services are monitored to find adverse events" }
+  - { code: DE.AE-02, category: Detect,   title: "Potentially adverse events are analysed to understand associated activity" }
+  - { code: RS.MA-01, category: Respond,  title: "The incident response plan is executed with other parties as appropriate" }
+  - { code: RC.RP-01, category: Recover,  title: "The recovery portion of the incident response plan is executed" }

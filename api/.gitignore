@@ -1,0 +1,25 @@
+# Dependencies, restored with `bundle install`.
+/.bundle
+/vendor/bundle
+
+# Runtime artefacts.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# The key that decrypts config/credentials.yml.enc. The encrypted file is
+# committed, as Rails intends; the key is not, and without it the encrypted
+# file is useless to anyone who obtains the repository.
+/config/master.key
+
+# Environment files.
+.env
+.env.*
+!.env.example
+
+.DS_Store

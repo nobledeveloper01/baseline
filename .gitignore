@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Environment files never belong in a repository, even a private one.
+.env
+.env.*
+!.env.example

@@ -1,0 +1,1994 @@
+{
+  "framework": "ISO27001",
+  "controls": [
+    {
+      "code": "A.5.1",
+      "title": "Policies for information security",
+      "theme": "organizational",
+      "purpose": "Management states, in writing, what the organisation expects on security, so that every later decision has something to appeal to.",
+      "guidance": {
+        "steps": [
+          "Write a short top-level policy that says what is protected and who is accountable.",
+          "Add topic policies only where behaviour actually differs (access, cryptography, suppliers).",
+          "Have the policy approved by whoever can enforce it, not by the security team alone.",
+          "Publish it where staff will meet it, and record that they did.",
+          "Set a review date and keep the evidence of each review."
+        ],
+        "evidence_examples": [
+          "Signed/approved policy document with a version and date",
+          "Approval record from management",
+          "Acknowledgement log from staff"
+        ],
+        "pitfalls": [
+          "A fifty-page policy nobody reads scores the same at audit as no policy, and worse in practice.",
+          "Policies dated three years ago with no review record are a finding on their own."
+        ]
+      }
+    },
+    {
+      "code": "A.5.2",
+      "title": "Information security roles and responsibilities",
+      "theme": "organizational",
+      "purpose": "Every security task has a named owner, so nothing sits in the gap between two teams.",
+      "guidance": {
+        "steps": [
+          "List the security activities the organisation actually performs.",
+          "Assign each to a role, not a person, then map roles to current people.",
+          "Write the responsibilities into job descriptions or a RACI.",
+          "Make sure someone owns the ISMS itself, with authority to escalate."
+        ],
+        "evidence_examples": [
+          "RACI matrix or responsibility register",
+          "Job descriptions naming security duties",
+          "Org chart with security roles marked"
+        ],
+        "pitfalls": [
+          "Assigning everything to 'IT' is the same as assigning it to nobody."
+        ]
+      }
+    },
+    {
+      "code": "A.5.3",
+      "title": "Segregation of duties",
+      "theme": "organizational",
+      "purpose": "No single person can both commit and conceal a damaging action.",
+      "guidance": {
+        "steps": [
+          "Identify conflicting duty pairs: request and approve, develop and deploy, pay and reconcile.",
+          "Separate them by role where headcount allows.",
+          "Where it does not, add compensating detective controls and record that decision.",
+          "Review the pairs whenever the org restructures."
+        ],
+        "evidence_examples": [
+          "Conflicting-duties matrix",
+          "Approval workflow configuration",
+          "Compensating-control note for small teams"
+        ],
+        "pitfalls": [
+          "Small organisations cannot always separate duties; the finding is not the overlap, it is the absence of a recorded compensating control."
+        ]
+      }
+    },
+    {
+      "code": "A.5.4",
+      "title": "Management responsibilities",
+      "theme": "organizational",
+      "purpose": "Managers are required to make staff follow the rules, rather than merely hoping they do.",
+      "guidance": {
+        "steps": [
+          "State the expectation in management terms, not security terms.",
+          "Give managers the briefing and materials to pass on.",
+          "Include security in onboarding and in performance conversations."
+        ],
+        "evidence_examples": [
+          "Management briefing pack",
+          "Onboarding checklist",
+          "Minutes showing security raised with managers"
+        ],
+        "pitfalls": [
+          "Without this, every other control depends on goodwill."
+        ]
+      }
+    },
+    {
+      "code": "A.5.5",
+      "title": "Contact with authorities",
+      "theme": "organizational",
+      "purpose": "You know who to call at a regulator or law enforcement before you need to call them.",
+      "guidance": {
+        "steps": [
+          "List the authorities relevant to your sector and jurisdictions.",
+          "Record who initiates contact and their deadline obligations (for example breach notification windows).",
+          "Keep the contact details current and reachable out of hours."
+        ],
+        "evidence_examples": [
+          "Authority contact register with review date",
+          "Breach-notification procedure naming the regulator"
+        ],
+        "pitfalls": [
+          "Finding the right phone number during an incident costs hours you do not have."
+        ]
+      }
+    },
+    {
+      "code": "A.5.6",
+      "title": "Contact with special interest groups",
+      "theme": "organizational",
+      "purpose": "You hear about relevant threats from peers and vendors rather than from the news.",
+      "guidance": {
+        "steps": [
+          "Join the sector forum, CERT mailing list, or vendor advisory feed that matches your stack.",
+          "Name who monitors each and where the output goes."
+        ],
+        "evidence_examples": [
+          "Membership records",
+          "Advisory feed subscriptions",
+          "Notes showing an advisory acted on"
+        ],
+        "pitfalls": []
+      }
+    },
+    {
+      "code": "A.5.7",
+      "title": "Threat intelligence",
+      "theme": "organizational",
+      "purpose": "Information about who might attack you and how is collected, assessed and used, rather than merely collected.",
+      "guidance": {
+        "steps": [
+          "Decide which sources are relevant to your sector and technology.",
+          "Define who reviews them and how often.",
+          "Route findings into vulnerability management and risk assessment, so intelligence changes something.",
+          "Record decisions taken as a result."
+        ],
+        "evidence_examples": [
+          "Threat intelligence process document",
+          "Examples of intelligence feeding a risk or patch decision"
+        ],
+        "pitfalls": [
+          "A feed nobody reads is not threat intelligence. The control is the decision, not the subscription."
+        ]
+      }
+    },
+    {
+      "code": "A.5.8",
+      "title": "Information security in project management",
+      "theme": "organizational",
+      "purpose": "Security requirements enter a project early enough to change its design.",
+      "guidance": {
+        "steps": [
+          "Add a security step to the project initiation gate.",
+          "Require a risk assessment proportionate to the project's scope.",
+          "Define who signs off security before launch."
+        ],
+        "evidence_examples": [
+          "Project template with security gate",
+          "Completed project risk assessments",
+          "Launch sign-off records"
+        ],
+        "pitfalls": [
+          "Security review at the end of a project produces a list of things that will not be fixed."
+        ]
+      }
+    },
+    {
+      "code": "A.5.9",
+      "title": "Inventory of information and other associated assets",
+      "theme": "organizational",
+      "purpose": "You know what you hold, where it is, and who owns it, because you cannot protect what you cannot list.",
+      "guidance": {
+        "steps": [
+          "Build an inventory of information assets, systems and services, not just hardware.",
+          "Record an owner for each entry.",
+          "Link assets to the processes that depend on them.",
+          "Reconcile against discovery tooling on a schedule."
+        ],
+        "evidence_examples": [
+          "Asset register with owners",
+          "Reconciliation report against automated discovery"
+        ],
+        "pitfalls": [
+          "A hardware list is not an information asset inventory; auditors will ask where the data lives.",
+          "An inventory maintained once never matches reality for long."
+        ]
+      }
+    },
+    {
+      "code": "A.5.10",
+      "title": "Acceptable use of information and other associated assets",
+      "theme": "organizational",
+      "purpose": "Staff know what they may and may not do with company information and equipment.",
+      "guidance": {
+        "steps": [
+          "Write rules in behavioural terms people can follow.",
+          "Cover personal use, removable media, cloud services and AI tools explicitly.",
+          "Have staff acknowledge the rules and refresh it periodically."
+        ],
+        "evidence_examples": [
+          "Acceptable use policy",
+          "Signed acknowledgements"
+        ],
+        "pitfalls": [
+          "Policies silent on the tools people actually use, such as unsanctioned AI services, get ignored in exactly those cases."
+        ]
+      }
+    },
+    {
+      "code": "A.5.11",
+      "title": "Return of assets",
+      "theme": "organizational",
+      "purpose": "Leavers and role-changers hand back what they hold.",
+      "guidance": {
+        "steps": [
+          "Tie an asset checklist to the offboarding process.",
+          "Include data as well as devices: files in personal accounts, keys, tokens.",
+          "Record confirmation of return and of access removal."
+        ],
+        "evidence_examples": [
+          "Offboarding checklist with asset return",
+          "Completed leaver records"
+        ],
+        "pitfalls": [
+          "Returned laptops with retained cloud access is the usual gap."
+        ]
+      }
+    },
+    {
+      "code": "A.5.12",
+      "title": "Classification of information",
+      "theme": "organizational",
+      "purpose": "Information is graded so that protection can be proportionate instead of uniform.",
+      "guidance": {
+        "steps": [
+          "Define a small number of levels, three or four, with clear criteria.",
+          "Say what each level requires for storage, transfer and disposal.",
+          "Classify the highest-value information first rather than attempting everything."
+        ],
+        "evidence_examples": [
+          "Classification scheme",
+          "Examples of classified assets in the inventory"
+        ],
+        "pitfalls": [
+          "Five or more levels produce guessing. People default to the middle and the scheme stops meaning anything."
+        ]
+      }
+    },
+    {
+      "code": "A.5.13",
+      "title": "Labelling of information",
+      "theme": "organizational",
+      "purpose": "Classification is visible on the information itself, so handling rules travel with it.",
+      "guidance": {
+        "steps": [
+          "Define labels per classification level and per medium.",
+          "Apply them automatically where tooling allows.",
+          "Train staff on what a label obliges them to do."
+        ],
+        "evidence_examples": [
+          "Labelling procedure",
+          "Screenshots or samples of labelled documents"
+        ],
+        "pitfalls": [
+          "Labels with no attached handling rules are decoration."
+        ]
+      }
+    },
+    {
+      "code": "A.5.14",
+      "title": "Information transfer",
+      "theme": "organizational",
+      "purpose": "Information moving between people or organisations stays protected in transit.",
+      "guidance": {
+        "steps": [
+          "Define approved channels for each classification level.",
+          "Require agreements before transferring to third parties.",
+          "Protect transfers technically: encryption in transit, verified recipients."
+        ],
+        "evidence_examples": [
+          "Transfer policy",
+          "Data transfer agreements",
+          "Encryption configuration"
+        ],
+        "pitfalls": [
+          "Email remains the uncontrolled channel in most organisations."
+        ]
+      }
+    },
+    {
+      "code": "A.5.15",
+      "title": "Access control",
+      "theme": "organizational",
+      "purpose": "Access to information follows a stated rule, usually least privilege, rather than accumulating by habit.",
+      "guidance": {
+        "steps": [
+          "Write the access control policy: default deny, role-based where possible.",
+          "Define how access is requested, approved and recorded.",
+          "Review access on a schedule and on role change.",
+          "Cover non-human identities: service accounts, API keys, CI runners."
+        ],
+        "evidence_examples": [
+          "Access control policy",
+          "Access request and approval records",
+          "Periodic access review evidence"
+        ],
+        "pitfalls": [
+          "Service accounts are routinely omitted from reviews and routinely over-privileged."
+        ]
+      }
+    },
+    {
+      "code": "A.5.16",
+      "title": "Identity management",
+      "theme": "organizational",
+      "purpose": "Every identity in your systems belongs to a known person or service, through its whole life.",
+      "guidance": {
+        "steps": [
+          "Use a single authoritative source for identities where possible.",
+          "Define joiner, mover and leaver flows.",
+          "Prohibit shared accounts, or register and justify the exceptions.",
+          "Reconcile accounts against HR records periodically."
+        ],
+        "evidence_examples": [
+          "Identity lifecycle procedure",
+          "Reconciliation report of accounts against HR",
+          "Shared account register"
+        ],
+        "pitfalls": [
+          "Orphaned accounts after departures are the most common and most exploited gap."
+        ]
+      }
+    },
+    {
+      "code": "A.5.17",
+      "title": "Authentication information",
+      "theme": "organizational",
+      "purpose": "Passwords, keys and tokens are issued, stored and replaced safely.",
+      "guidance": {
+        "steps": [
+          "Set and enforce credential requirements technically, not by policy text alone.",
+          "Provide a password manager rather than asking people to memorise complexity.",
+          "Require multi-factor authentication on anything externally reachable.",
+          "Define rotation and revocation, especially for secrets in code."
+        ],
+        "evidence_examples": [
+          "Authentication configuration",
+          "MFA enrolment report",
+          "Secret scanning results"
+        ],
+        "pitfalls": [
+          "Rotation policies with no automated enforcement are aspirational.",
+          "Secrets in repositories survive deletion; they must be revoked, not merely removed."
+        ]
+      }
+    },
+    {
+      "code": "A.5.18",
+      "title": "Access rights",
+      "theme": "organizational",
+      "purpose": "Rights granted are the rights still needed, and they are removed promptly.",
+      "guidance": {
+        "steps": [
+          "Provision from role definitions rather than by copying an existing user.",
+          "Remove access on the leaving date, not in the next review cycle.",
+          "Review privileged access more often than ordinary access.",
+          "Keep records of each grant, change and removal."
+        ],
+        "evidence_examples": [
+          "Access review sign-offs",
+          "Deprovisioning records with timestamps",
+          "Privileged access register"
+        ],
+        "pitfalls": [
+          "Copying a colleague's access is how privilege accumulates invisibly."
+        ]
+      }
+    },
+    {
+      "code": "A.5.19",
+      "title": "Information security in supplier relationships",
+      "theme": "organizational",
+      "purpose": "Risk introduced by suppliers is assessed before they are engaged, not after an incident.",
+      "guidance": {
+        "steps": [
+          "Maintain a supplier register with the data and access each holds.",
+          "Tier suppliers by impact and assess proportionately.",
+          "Define minimum security requirements by tier.",
+          "Reassess on renewal and on material change."
+        ],
+        "evidence_examples": [
+          "Supplier register",
+          "Completed due diligence assessments",
+          "Risk tiering criteria"
+        ],
+        "pitfalls": [
+          "Sub-processors of your suppliers are often where the data actually sits."
+        ]
+      }
+    },
+    {
+      "code": "A.5.20",
+      "title": "Addressing information security within supplier agreements",
+      "theme": "organizational",
+      "purpose": "Security obligations are in the contract, where they can be enforced.",
+      "guidance": {
+        "steps": [
+          "Agree standard security clauses with legal: breach notification, audit rights, subcontracting, return of data.",
+          "Set notification deadlines that let you meet your own regulatory ones.",
+          "Record which contracts carry which clauses."
+        ],
+        "evidence_examples": [
+          "Contract templates with security schedule",
+          "Executed agreements",
+          "Clause coverage tracker"
+        ],
+        "pitfalls": [
+          "A 72-hour regulatory duty needs a shorter supplier notification window, not an equal one."
+        ]
+      }
+    },
+    {
+      "code": "A.5.21",
+      "title": "Managing information security in the ICT supply chain",
+      "theme": "organizational",
+      "purpose": "Risk passed down the technology supply chain, including components and code you did not write, is managed.",
+      "guidance": {
+        "steps": [
+          "Identify critical ICT suppliers and their own dependencies.",
+          "Require transparency about components, for example a software bill of materials.",
+          "Monitor advisories for the components you depend on.",
+          "Define what happens when a supplier is compromised."
+        ],
+        "evidence_examples": [
+          "Supply chain risk assessment",
+          "SBOM for key products",
+          "Component advisory monitoring"
+        ],
+        "pitfalls": [
+          "Open source dependencies are part of this and are frequently left out of scope."
+        ]
+      }
+    },
+    {
+      "code": "A.5.22",
+      "title": "Monitoring, review and change management of supplier services",
+      "theme": "organizational",
+      "purpose": "Supplier performance against security obligations is checked rather than assumed.",
+      "guidance": {
+        "steps": [
+          "Define what you will monitor and how often, per supplier tier.",
+          "Review assurance reports when received, and record the review.",
+          "Manage changes to supplier services through your own change process."
+        ],
+        "evidence_examples": [
+          "Supplier review minutes",
+          "Reviewed assurance reports with notes",
+          "Change records for supplier services"
+        ],
+        "pitfalls": [
+          "Collecting a SOC 2 report and filing it unread is not a review; the exceptions section is the point."
+        ]
+      }
+    },
+    {
+      "code": "A.5.23",
+      "title": "Information security for use of cloud services",
+      "theme": "organizational",
+      "purpose": "Cloud services are acquired, configured and exited with security in mind, including the shared responsibility split.",
+      "guidance": {
+        "steps": [
+          "Document what the provider secures and what you secure, per service.",
+          "Set a baseline configuration and monitor drift from it.",
+          "Define an exit plan: how data comes back and is deleted.",
+          "Control how new cloud services are adopted."
+        ],
+        "evidence_examples": [
+          "Shared responsibility matrix",
+          "Configuration baseline and drift reports",
+          "Exit plan"
+        ],
+        "pitfalls": [
+          "Assuming the provider covers configuration is the dominant cause of cloud data exposure."
+        ]
+      }
+    },
+    {
+      "code": "A.5.24",
+      "title": "Information security incident management planning and preparation",
+      "theme": "organizational",
+      "purpose": "Roles, routes and decisions are agreed before an incident, not improvised during one.",
+      "guidance": {
+        "steps": [
+          "Define what counts as an incident and the severity levels.",
+          "Name the response roles and their out-of-hours contacts.",
+          "Write the escalation and communication paths, including to authorities.",
+          "Rehearse it, at minimum as a tabletop exercise."
+        ],
+        "evidence_examples": [
+          "Incident response plan",
+          "Contact list with out-of-hours details",
+          "Exercise reports"
+        ],
+        "pitfalls": [
+          "Plans that have never been rehearsed fail on their first use, usually at the communication step."
+        ]
+      }
+    },
+    {
+      "code": "A.5.25",
+      "title": "Assessment and decision on information security events",
+      "theme": "organizational",
+      "purpose": "Events are triaged consistently so that real incidents are recognised quickly.",
+      "guidance": {
+        "steps": [
+          "Define triage criteria and who applies them.",
+          "Distinguish event from incident explicitly.",
+          "Record the decision and its rationale for each event."
+        ],
+        "evidence_examples": [
+          "Triage criteria",
+          "Event log with classification decisions"
+        ],
+        "pitfalls": [
+          "Without recorded rationale, under-classification is invisible until it matters."
+        ]
+      }
+    },
+    {
+      "code": "A.5.26",
+      "title": "Response to information security incidents",
+      "theme": "organizational",
+      "purpose": "Incidents are handled according to the plan, and the handling is recorded.",
+      "guidance": {
+        "steps": [
+          "Follow documented procedures per incident type.",
+          "Record actions and timings as you go, not afterwards.",
+          "Preserve evidence before remediating where feasible.",
+          "Communicate to those who need to know, on the agreed schedule."
+        ],
+        "evidence_examples": [
+          "Incident records with timelines",
+          "Post-incident communications",
+          "Evidence preservation notes"
+        ],
+        "pitfalls": [
+          "Rebuilding a compromised host before capturing evidence destroys the only record of what happened."
+        ]
+      }
+    },
+    {
+      "code": "A.5.27",
+      "title": "Learning from information security incidents",
+      "theme": "organizational",
+      "purpose": "What incidents teach you changes the controls, rather than being noted and forgotten.",
+      "guidance": {
+        "steps": [
+          "Hold a blameless review after significant incidents.",
+          "Identify causes, not just the trigger.",
+          "Turn findings into tracked actions with owners and dates.",
+          "Feed recurring themes into the risk assessment."
+        ],
+        "evidence_examples": [
+          "Post-incident review records",
+          "Tracked remediation actions",
+          "Evidence of a control changed as a result"
+        ],
+        "pitfalls": [
+          "Lessons recorded without owners are lessons not learned."
+        ]
+      }
+    },
+    {
+      "code": "A.5.28",
+      "title": "Collection of evidence",
+      "theme": "organizational",
+      "purpose": "Evidence is gathered in a way that will still be usable in a dispute or prosecution.",
+      "guidance": {
+        "steps": [
+          "Define how evidence is identified, collected and stored.",
+          "Maintain chain of custody for anything that may be used legally.",
+          "Know when to involve external forensic help."
+        ],
+        "evidence_examples": [
+          "Evidence handling procedure",
+          "Chain of custody records"
+        ],
+        "pitfalls": [
+          "Improperly handled evidence can be inadmissible, which makes the collection effort worthless."
+        ]
+      }
+    },
+    {
+      "code": "A.5.29",
+      "title": "Information security during disruption",
+      "theme": "organizational",
+      "purpose": "Security does not lapse because you are in crisis or in a fallback mode.",
+      "guidance": {
+        "steps": [
+          "Identify controls that might be bypassed during disruption.",
+          "Define how they are maintained or compensated for.",
+          "Include security in continuity plans and in their testing."
+        ],
+        "evidence_examples": [
+          "Continuity plan with security provisions",
+          "Test results"
+        ],
+        "pitfalls": [
+          "Emergency access procedures that bypass logging are a standing invitation."
+        ]
+      }
+    },
+    {
+      "code": "A.5.30",
+      "title": "ICT readiness for business continuity",
+      "theme": "organizational",
+      "purpose": "Technology can be recovered within the time the business actually needs.",
+      "guidance": {
+        "steps": [
+          "Derive recovery time and point objectives from business impact, not from what is convenient.",
+          "Build and document recovery capability against them.",
+          "Test recovery, and test it from the backups you actually hold.",
+          "Record gaps between tested and required recovery times."
+        ],
+        "evidence_examples": [
+          "Business impact analysis",
+          "Recovery plans with RTO/RPO",
+          "Recovery test results"
+        ],
+        "pitfalls": [
+          "Untested backups are an assumption. The restore, not the backup, is the control."
+        ]
+      }
+    },
+    {
+      "code": "A.5.31",
+      "title": "Legal, statutory, regulatory and contractual requirements",
+      "theme": "organizational",
+      "purpose": "You know which laws and contracts bind you on information, and where.",
+      "guidance": {
+        "steps": [
+          "Identify applicable requirements per jurisdiction you operate in.",
+          "Map each to the controls that satisfy it.",
+          "Assign an owner to monitor changes."
+        ],
+        "evidence_examples": [
+          "Legal and regulatory register with owners",
+          "Mapping of requirements to controls"
+        ],
+        "pitfalls": [
+          "Operating in multiple jurisdictions multiplies requirements; data residency is the usual surprise."
+        ]
+      }
+    },
+    {
+      "code": "A.5.32",
+      "title": "Intellectual property rights",
+      "theme": "organizational",
+      "purpose": "You do not infringe others' IP, and your own is protected.",
+      "guidance": {
+        "steps": [
+          "Track software licences and their terms, including open source obligations.",
+          "Prohibit unlicensed software technically where possible.",
+          "Cover IP ownership in employment and contractor agreements."
+        ],
+        "evidence_examples": [
+          "Licence register",
+          "Open source compliance scan",
+          "IP clauses in contracts"
+        ],
+        "pitfalls": [
+          "Copyleft obligations in dependencies can require disclosure nobody intended."
+        ]
+      }
+    },
+    {
+      "code": "A.5.33",
+      "title": "Protection of records",
+      "theme": "organizational",
+      "purpose": "Records that must be kept are kept, intact and findable, for as long as required.",
+      "guidance": {
+        "steps": [
+          "Define retention periods per record type from legal and business need.",
+          "Protect records against alteration and loss for that period.",
+          "Define and carry out disposal at end of retention."
+        ],
+        "evidence_examples": [
+          "Retention schedule",
+          "Storage and integrity controls",
+          "Disposal records"
+        ],
+        "pitfalls": [
+          "Keeping everything forever is itself a risk and often a regulatory breach."
+        ]
+      }
+    },
+    {
+      "code": "A.5.34",
+      "title": "Privacy and protection of PII",
+      "theme": "organizational",
+      "purpose": "Personal data is handled according to the privacy law that applies to it.",
+      "guidance": {
+        "steps": [
+          "Identify what personal data you hold, why and on what legal basis.",
+          "Map flows, including to processors and across borders.",
+          "Implement data subject rights procedures.",
+          "Apply minimisation and retention limits."
+        ],
+        "evidence_examples": [
+          "Record of processing activities",
+          "Data flow maps",
+          "Subject rights procedure with response logs"
+        ],
+        "pitfalls": [
+          "Privacy is a parallel compliance obligation, not a subset of security; a secure system can still be unlawful."
+        ]
+      }
+    },
+    {
+      "code": "A.5.35",
+      "title": "Independent review of information security",
+      "theme": "organizational",
+      "purpose": "Someone without a stake in the result checks that security works as described.",
+      "guidance": {
+        "steps": [
+          "Schedule independent reviews at planned intervals.",
+          "Ensure the reviewer is independent of what is reviewed.",
+          "Report results to management and track the actions."
+        ],
+        "evidence_examples": [
+          "Independent review reports",
+          "Management reporting",
+          "Action tracker"
+        ],
+        "pitfalls": [
+          "A review by the team that built the controls is not independent, whatever it is titled."
+        ]
+      }
+    },
+    {
+      "code": "A.5.36",
+      "title": "Compliance with policies, rules and standards for information security",
+      "theme": "organizational",
+      "purpose": "Compliance with your own policies is checked, not assumed.",
+      "guidance": {
+        "steps": [
+          "Define how each policy's compliance is measured.",
+          "Check periodically and record results.",
+          "Handle non-compliance through a defined route."
+        ],
+        "evidence_examples": [
+          "Compliance check records",
+          "Non-compliance register and resolutions"
+        ],
+        "pitfalls": [
+          "Policies without compliance checks drift until the document and the practice are unrelated."
+        ]
+      }
+    },
+    {
+      "code": "A.5.37",
+      "title": "Documented operating procedures",
+      "theme": "organizational",
+      "purpose": "The tasks that keep systems secure are written down well enough for someone else to perform them.",
+      "guidance": {
+        "steps": [
+          "Document procedures for operational security tasks.",
+          "Keep them accessible to the people who need them, and current.",
+          "Review after process changes."
+        ],
+        "evidence_examples": [
+          "Operating procedures with version history",
+          "Review records"
+        ],
+        "pitfalls": [
+          "Procedures held only in one person's head are a continuity risk that audits do find."
+        ]
+      }
+    },
+    {
+      "code": "A.6.1",
+      "title": "Screening",
+      "theme": "people",
+      "purpose": "People are checked before they are given access, proportionately to what they will be trusted with.",
+      "guidance": {
+        "steps": [
+          "Define screening requirements by role sensitivity, within what local law permits.",
+          "Verify identity, references and qualifications before access is granted.",
+          "Re-screen on promotion into a more sensitive role.",
+          "Apply equivalent requirements to contractors."
+        ],
+        "evidence_examples": [
+          "Screening policy",
+          "Completed checks per hire",
+          "Contractor screening confirmations"
+        ],
+        "pitfalls": [
+          "Contractors are frequently screened to a lower standard than employees doing the same work."
+        ]
+      }
+    },
+    {
+      "code": "A.6.2",
+      "title": "Terms and conditions of employment",
+      "theme": "people",
+      "purpose": "Security duties are part of the employment contract, so they are enforceable.",
+      "guidance": {
+        "steps": [
+          "Include confidentiality and security responsibilities in contracts.",
+          "State that duties continue after employment ends, and for how long.",
+          "Make sure contractor terms carry equivalent obligations."
+        ],
+        "evidence_examples": [
+          "Contract templates with security clauses",
+          "Signed agreements"
+        ],
+        "pitfalls": [
+          "Obligations that end on the last day of employment protect nothing afterwards."
+        ]
+      }
+    },
+    {
+      "code": "A.6.3",
+      "title": "Information security awareness, education and training",
+      "theme": "people",
+      "purpose": "Staff know enough to avoid being the easiest route in, and the training reflects real threats.",
+      "guidance": {
+        "steps": [
+          "Train at induction and refresh regularly.",
+          "Tailor content by role: developers, finance and support face different attacks.",
+          "Test effectiveness, for example with phishing simulation, and use results to target training.",
+          "Record attendance and completion."
+        ],
+        "evidence_examples": [
+          "Training records with completion dates",
+          "Course content",
+          "Phishing simulation results and follow-up"
+        ],
+        "pitfalls": [
+          "Annual slide decks change behaviour very little; measured, role-specific training changes it measurably.",
+          "Punishing people who fail simulations reduces reporting, which is the opposite of the goal."
+        ]
+      }
+    },
+    {
+      "code": "A.6.4",
+      "title": "Disciplinary process",
+      "theme": "people",
+      "purpose": "There is a defined, fair consequence for deliberately breaking security rules.",
+      "guidance": {
+        "steps": [
+          "Define the process with HR and legal.",
+          "Make sure staff know it exists before it is needed.",
+          "Apply it consistently and record the outcomes."
+        ],
+        "evidence_examples": [
+          "Disciplinary procedure",
+          "Evidence staff were informed"
+        ],
+        "pitfalls": [
+          "A process applied inconsistently is worse than none; it undermines every other control."
+        ]
+      }
+    },
+    {
+      "code": "A.6.5",
+      "title": "Responsibilities after termination or change of employment",
+      "theme": "people",
+      "purpose": "Duties that outlast the role are stated and enforced.",
+      "guidance": {
+        "steps": [
+          "Identify which obligations continue, especially confidentiality.",
+          "Communicate them at exit and record the acknowledgement.",
+          "Confirm access removal across all systems on the leaving date."
+        ],
+        "evidence_examples": [
+          "Exit checklist",
+          "Signed exit acknowledgements",
+          "Access removal confirmations"
+        ],
+        "pitfalls": [
+          "Internal movers are the forgotten case: they keep old access and gain new."
+        ]
+      }
+    },
+    {
+      "code": "A.6.6",
+      "title": "Confidentiality or non-disclosure agreements",
+      "theme": "people",
+      "purpose": "Confidentiality obligations are written, current and signed by everyone who needs to be bound.",
+      "guidance": {
+        "steps": [
+          "Maintain approved NDA templates.",
+          "Identify who must sign: staff, contractors, suppliers, visitors.",
+          "Set duration appropriate to the information's sensitivity.",
+          "Track signature status."
+        ],
+        "evidence_examples": [
+          "NDA templates",
+          "Signature register"
+        ],
+        "pitfalls": [
+          "NDAs signed once and never revisited can be unenforceable after the role or law changes."
+        ]
+      }
+    },
+    {
+      "code": "A.6.7",
+      "title": "Remote working",
+      "theme": "people",
+      "purpose": "Working away from the office does not weaken protection.",
+      "guidance": {
+        "steps": [
+          "Define what remote working is permitted and from where.",
+          "Specify requirements: device security, network use, physical precautions.",
+          "Provide the means to comply, such as VPN and managed devices.",
+          "Address home printing, shared spaces and family device use explicitly."
+        ],
+        "evidence_examples": [
+          "Remote working policy",
+          "Device compliance reports",
+          "VPN configuration"
+        ],
+        "pitfalls": [
+          "Policies that assume a private home office do not fit shared housing or travel."
+        ]
+      }
+    },
+    {
+      "code": "A.6.8",
+      "title": "Information security event reporting",
+      "theme": "people",
+      "purpose": "People report things that look wrong, quickly, because reporting is easy and safe.",
+      "guidance": {
+        "steps": [
+          "Give one obvious reporting channel and publicise it.",
+          "Make reporting blameless; thank people for reporting.",
+          "Acknowledge reports and close the loop with the reporter.",
+          "Track reporting volume as a health signal, not as a problem."
+        ],
+        "evidence_examples": [
+          "Reporting procedure",
+          "Event reports with acknowledgements",
+          "Reporting volume trend"
+        ],
+        "pitfalls": [
+          "A falling report count usually means falling trust, not improving security."
+        ]
+      }
+    },
+    {
+      "code": "A.7.1",
+      "title": "Physical security perimeters",
+      "theme": "physical",
+      "purpose": "There is a defined boundary around areas holding information, and it is real rather than notional.",
+      "guidance": {
+        "steps": [
+          "Define perimeters around areas by sensitivity.",
+          "Make the boundary physically sound: walls, doors, locks appropriate to the risk.",
+          "Document what each perimeter protects."
+        ],
+        "evidence_examples": [
+          "Site plans with perimeters marked",
+          "Inspection records"
+        ],
+        "pitfalls": [
+          "Perimeters on paper that a person can simply walk around are the usual finding."
+        ]
+      }
+    },
+    {
+      "code": "A.7.2",
+      "title": "Physical entry",
+      "theme": "physical",
+      "purpose": "Only authorised people get into controlled areas, and there is a record of who did.",
+      "guidance": {
+        "steps": [
+          "Control entry by access card, lock or reception, matched to the area's sensitivity.",
+          "Log entry to sensitive areas and retain the logs.",
+          "Escort and record visitors.",
+          "Remove access when it is no longer needed, on the same schedule as logical access."
+        ],
+        "evidence_examples": [
+          "Access logs",
+          "Visitor register",
+          "Badge issue and revocation records"
+        ],
+        "pitfalls": [
+          "Tailgating defeats card readers; logs showing fewer entries than people present reveal it."
+        ]
+      }
+    },
+    {
+      "code": "A.7.3",
+      "title": "Securing offices, rooms and facilities",
+      "theme": "physical",
+      "purpose": "Rooms holding sensitive information are protected and not advertised.",
+      "guidance": {
+        "steps": [
+          "Apply protection proportionate to what each room holds.",
+          "Avoid signage that identifies sensitive facilities.",
+          "Keep directories and floor plans out of public view."
+        ],
+        "evidence_examples": [
+          "Facility security measures",
+          "Photos or inspection notes"
+        ],
+        "pitfalls": [
+          "Signs reading 'Server Room' are a convenience for the wrong people."
+        ]
+      }
+    },
+    {
+      "code": "A.7.4",
+      "title": "Physical security monitoring",
+      "theme": "physical",
+      "purpose": "Premises are watched for unauthorised access, and alerts reach someone.",
+      "guidance": {
+        "steps": [
+          "Deploy monitoring appropriate to risk: alarms, CCTV, guards.",
+          "Define who responds to an alert and in what time.",
+          "Test the detection and the response, not just the equipment.",
+          "Handle recordings in line with privacy law."
+        ],
+        "evidence_examples": [
+          "Monitoring system configuration",
+          "Alert response procedure",
+          "Test records"
+        ],
+        "pitfalls": [
+          "Cameras recording to a disk nobody reviews detect nothing.",
+          "CCTV is personal data; retention and signage obligations apply."
+        ]
+      }
+    },
+    {
+      "code": "A.7.5",
+      "title": "Protecting against physical and environmental threats",
+      "theme": "physical",
+      "purpose": "Fire, flood, power and similar hazards are planned for.",
+      "guidance": {
+        "steps": [
+          "Assess which environmental threats apply to each site.",
+          "Install appropriate protection: suppression, detection, drainage, surge protection.",
+          "Test detection systems and keep the records."
+        ],
+        "evidence_examples": [
+          "Environmental risk assessment",
+          "Protection system test certificates"
+        ],
+        "pitfalls": [
+          "Water pipes above server rooms remain common and are rarely in the risk register."
+        ]
+      }
+    },
+    {
+      "code": "A.7.6",
+      "title": "Working in secure areas",
+      "theme": "physical",
+      "purpose": "Behaviour inside sensitive areas is governed, not just entry to them.",
+      "guidance": {
+        "steps": [
+          "Define rules for secure areas: recording devices, lone working, unattended work.",
+          "Communicate them to everyone granted access.",
+          "Supervise third-party work in those areas."
+        ],
+        "evidence_examples": [
+          "Secure area rules",
+          "Third-party supervision records"
+        ],
+        "pitfalls": [
+          "Phone cameras make photography controls hard; the rule still needs stating."
+        ]
+      }
+    },
+    {
+      "code": "A.7.7",
+      "title": "Clear desk and clear screen",
+      "theme": "physical",
+      "purpose": "Information is not left visible or available when unattended.",
+      "guidance": {
+        "steps": [
+          "Require screens locked when unattended, enforced by timeout.",
+          "Require sensitive papers stored when desks are unoccupied.",
+          "Include printers and meeting rooms, which are where it usually fails.",
+          "Check periodically and feed back."
+        ],
+        "evidence_examples": [
+          "Policy",
+          "Screen lock configuration",
+          "Walkthrough inspection records"
+        ],
+        "pitfalls": [
+          "Shared printers accumulate the most sensitive uncollected output in the building."
+        ]
+      }
+    },
+    {
+      "code": "A.7.8",
+      "title": "Equipment siting and protection",
+      "theme": "physical",
+      "purpose": "Equipment is placed to reduce the chance of damage, interference or observation.",
+      "guidance": {
+        "steps": [
+          "Site equipment away from environmental hazards and public view.",
+          "Protect against power and environmental variation.",
+          "Consider overlooking: screens visible from windows or walkways."
+        ],
+        "evidence_examples": [
+          "Siting standards",
+          "Inspection notes"
+        ],
+        "pitfalls": []
+      }
+    },
+    {
+      "code": "A.7.9",
+      "title": "Security of assets off-premises",
+      "theme": "physical",
+      "purpose": "Equipment and information taken off site stay protected.",
+      "guidance": {
+        "steps": [
+          "Require authorisation for removal and record it.",
+          "Mandate encryption on portable devices.",
+          "Give staff rules for travel and public spaces.",
+          "Define what to do when a device is lost."
+        ],
+        "evidence_examples": [
+          "Asset removal authorisations",
+          "Device encryption reports",
+          "Loss reporting procedure"
+        ],
+        "pitfalls": [
+          "Unencrypted laptops turn a theft into a reportable data breach."
+        ]
+      }
+    },
+    {
+      "code": "A.7.10",
+      "title": "Storage media",
+      "theme": "physical",
+      "purpose": "Removable media is controlled through its whole life, including disposal.",
+      "guidance": {
+        "steps": [
+          "Decide whether removable media is permitted at all; prohibit if practical.",
+          "Where permitted, require encryption and registration.",
+          "Define secure disposal, and keep certificates.",
+          "Control media in transit."
+        ],
+        "evidence_examples": [
+          "Media register",
+          "Encryption standard",
+          "Disposal certificates"
+        ],
+        "pitfalls": [
+          "Media is often forgotten in the asset inventory and therefore in disposal."
+        ]
+      }
+    },
+    {
+      "code": "A.7.11",
+      "title": "Supporting utilities",
+      "theme": "physical",
+      "purpose": "Power, cooling and connectivity failures do not become data loss.",
+      "guidance": {
+        "steps": [
+          "Identify utilities critical to information processing.",
+          "Provide redundancy or backup proportionate to need: UPS, generators, dual feeds.",
+          "Test failover under load, not just on paper.",
+          "Maintain the equipment and keep the records."
+        ],
+        "evidence_examples": [
+          "Utility dependency assessment",
+          "UPS and generator test logs",
+          "Maintenance records"
+        ],
+        "pitfalls": [
+          "Generators that start but cannot hold load under real demand fail only when it matters."
+        ]
+      }
+    },
+    {
+      "code": "A.7.12",
+      "title": "Cabling security",
+      "theme": "physical",
+      "purpose": "Power and data cabling is protected from interception and damage.",
+      "guidance": {
+        "steps": [
+          "Protect cabling routes physically.",
+          "Separate power from data where interference is a concern.",
+          "Control access to patch panels and cabinets.",
+          "Label cabling to prevent accidental disconnection."
+        ],
+        "evidence_examples": [
+          "Cabling standards",
+          "Cabinet access controls",
+          "Inspection records"
+        ],
+        "pitfalls": []
+      }
+    },
+    {
+      "code": "A.7.13",
+      "title": "Equipment maintenance",
+      "theme": "physical",
+      "purpose": "Equipment is maintained so it does not fail, and maintenance does not become an access route.",
+      "guidance": {
+        "steps": [
+          "Maintain to supplier recommendations and keep records.",
+          "Authorise and supervise maintenance personnel.",
+          "Remove or protect sensitive data before equipment leaves for repair.",
+          "Require confidentiality terms from maintenance providers."
+        ],
+        "evidence_examples": [
+          "Maintenance schedule and records",
+          "Supervision records",
+          "Data removal confirmations"
+        ],
+        "pitfalls": [
+          "Drives sent for warranty repair have left organisations holding readable customer data."
+        ]
+      }
+    },
+    {
+      "code": "A.7.14",
+      "title": "Secure disposal or re-use of equipment",
+      "theme": "physical",
+      "purpose": "Equipment leaving your control carries no recoverable information.",
+      "guidance": {
+        "steps": [
+          "Define disposal methods per media type; deletion is not erasure.",
+          "Verify sanitisation before disposal or reuse.",
+          "Obtain and retain destruction certificates.",
+          "Include printers, phones and network devices, which hold data too."
+        ],
+        "evidence_examples": [
+          "Disposal procedure",
+          "Sanitisation verification",
+          "Destruction certificates"
+        ],
+        "pitfalls": [
+          "Multifunction printers store scanned documents on internal drives and are almost always missed."
+        ]
+      }
+    },
+    {
+      "code": "A.8.1",
+      "title": "User endpoint devices",
+      "theme": "technological",
+      "purpose": "Laptops, phones and desktops are configured and managed so one lost device is not a breach.",
+      "guidance": {
+        "steps": [
+          "Enrol devices in management and enforce a baseline: encryption, screen lock, patching.",
+          "Require devices to prove compliance before granting access.",
+          "Define rules for personally owned devices, or prohibit them.",
+          "Provide remote wipe and test that it works."
+        ],
+        "evidence_examples": [
+          "Device management console reports",
+          "Encryption compliance report",
+          "Endpoint baseline document"
+        ],
+        "pitfalls": [
+          "Unmanaged personal devices with mail access are the commonest uncontrolled endpoint."
+        ]
+      }
+    },
+    {
+      "code": "A.8.2",
+      "title": "Privileged access rights",
+      "theme": "technological",
+      "purpose": "Administrative access is scarce, justified, time-bound and watched.",
+      "guidance": {
+        "steps": [
+          "Inventory privileged accounts, including cloud roles and service principals.",
+          "Require separate admin identities, not elevation of daily accounts.",
+          "Grant just-in-time where tooling allows and log all use.",
+          "Review privileged access far more often than standard access."
+        ],
+        "evidence_examples": [
+          "Privileged account inventory",
+          "Elevation logs",
+          "Privileged access review records"
+        ],
+        "pitfalls": [
+          "Standing admin rights held for convenience are the single most exploited privilege failure.",
+          "Cloud service principals accumulate permissions and rarely appear in reviews."
+        ]
+      }
+    },
+    {
+      "code": "A.8.3",
+      "title": "Information access restriction",
+      "theme": "technological",
+      "purpose": "Access is restricted at the data layer, not only at the login screen.",
+      "guidance": {
+        "steps": [
+          "Enforce authorisation in the application, per record where appropriate.",
+          "Apply the same restriction to reporting, exports and APIs.",
+          "Avoid relying on interface hiding as a control."
+        ],
+        "evidence_examples": [
+          "Authorisation design documentation",
+          "Access control test results",
+          "API authorisation tests"
+        ],
+        "pitfalls": [
+          "Hiding a menu item while leaving the endpoint open is the most frequent application-layer failure."
+        ]
+      }
+    },
+    {
+      "code": "A.8.4",
+      "title": "Access to source code",
+      "theme": "technological",
+      "purpose": "Source code and its build pipeline are treated as sensitive assets.",
+      "guidance": {
+        "steps": [
+          "Restrict read and write on repositories to those who need it.",
+          "Require review before merge to protected branches.",
+          "Protect build systems and their credentials as production assets.",
+          "Scan for committed secrets and revoke anything found."
+        ],
+        "evidence_examples": [
+          "Repository permission report",
+          "Branch protection configuration",
+          "Secret scanning output"
+        ],
+        "pitfalls": [
+          "Build systems hold production credentials and are usually less protected than production itself."
+        ]
+      }
+    },
+    {
+      "code": "A.8.5",
+      "title": "Secure authentication",
+      "theme": "technological",
+      "purpose": "Logging in is as strong as what it protects.",
+      "guidance": {
+        "steps": [
+          "Require multi-factor authentication for remote and privileged access.",
+          "Prefer phishing-resistant factors over SMS codes.",
+          "Protect against brute force with rate limits and lockouts.",
+          "Avoid revealing which credential was wrong."
+        ],
+        "evidence_examples": [
+          "Authentication configuration",
+          "MFA coverage report",
+          "Rate limiting configuration"
+        ],
+        "pitfalls": [
+          "SMS one-time codes are defeated by SIM swapping and by real-time phishing proxies.",
+          "Distinct errors for unknown user and wrong password enumerate your user base."
+        ]
+      }
+    },
+    {
+      "code": "A.8.6",
+      "title": "Capacity management",
+      "theme": "technological",
+      "purpose": "Systems have the headroom to keep running, because exhaustion is an availability failure.",
+      "guidance": {
+        "steps": [
+          "Monitor usage of compute, storage, memory and licences.",
+          "Forecast demand and set thresholds that trigger action before exhaustion.",
+          "Include log and backup storage, which fill quietly."
+        ],
+        "evidence_examples": [
+          "Capacity monitoring dashboards",
+          "Threshold alerts",
+          "Capacity forecasts"
+        ],
+        "pitfalls": [
+          "A full log volume stops logging, which silently disables detection."
+        ]
+      }
+    },
+    {
+      "code": "A.8.7",
+      "title": "Protection against malware",
+      "theme": "technological",
+      "purpose": "Malicious software is prevented, detected and responded to, in layers.",
+      "guidance": {
+        "steps": [
+          "Deploy endpoint protection and keep it current.",
+          "Control software installation and execution.",
+          "Filter mail and web traffic.",
+          "Combine with user awareness; no single layer suffices."
+        ],
+        "evidence_examples": [
+          "Endpoint protection coverage report",
+          "Detection and response logs",
+          "Filtering configuration"
+        ],
+        "pitfalls": [
+          "Coverage reports that count installed agents miss the machines not reporting at all."
+        ]
+      }
+    },
+    {
+      "code": "A.8.8",
+      "title": "Management of technical vulnerabilities",
+      "theme": "technological",
+      "purpose": "You find out about vulnerabilities in what you run, and you fix them on a clock.",
+      "guidance": {
+        "steps": [
+          "Maintain an accurate inventory so you know what to check.",
+          "Subscribe to advisories for your components; scan regularly.",
+          "Set remediation deadlines by severity and track against them.",
+          "Record risk-accepted exceptions with an owner and expiry."
+        ],
+        "evidence_examples": [
+          "Vulnerability scan reports",
+          "Remediation SLA tracking",
+          "Exception register with expiry dates"
+        ],
+        "pitfalls": [
+          "Scanning without defined fix deadlines produces a growing list and no improvement.",
+          "Exceptions without expiry become permanent."
+        ]
+      }
+    },
+    {
+      "code": "A.8.9",
+      "title": "Configuration management",
+      "theme": "technological",
+      "purpose": "Systems are built to a known baseline and drift from it is detected.",
+      "guidance": {
+        "steps": [
+          "Define secure baselines per platform.",
+          "Deploy from the baseline automatically rather than by hand.",
+          "Detect and report drift continuously.",
+          "Manage baseline changes through change control."
+        ],
+        "evidence_examples": [
+          "Baseline definitions",
+          "Configuration compliance reports",
+          "Drift alerts"
+        ],
+        "pitfalls": [
+          "Manually built servers diverge immediately and cannot be rebuilt identically."
+        ]
+      }
+    },
+    {
+      "code": "A.8.10",
+      "title": "Information deletion",
+      "theme": "technological",
+      "purpose": "Data is deleted when it is no longer needed, everywhere it exists.",
+      "guidance": {
+        "steps": [
+          "Define retention by data type and build deletion into systems.",
+          "Include backups, logs, caches and third-party copies.",
+          "Verify deletion and record it."
+        ],
+        "evidence_examples": [
+          "Retention and deletion procedure",
+          "Deletion job logs",
+          "Verification records"
+        ],
+        "pitfalls": [
+          "Backups keep deleted data; a deletion claim that excludes backups is inaccurate."
+        ]
+      }
+    },
+    {
+      "code": "A.8.11",
+      "title": "Data masking",
+      "theme": "technological",
+      "purpose": "Sensitive values are hidden or replaced where full values are not needed.",
+      "guidance": {
+        "steps": [
+          "Identify where masking helps: support views, analytics, non-production.",
+          "Apply masking, pseudonymisation or tokenisation as fits the use.",
+          "Control who can unmask, and log it."
+        ],
+        "evidence_examples": [
+          "Masking rules",
+          "Screenshots of masked views",
+          "Unmasking access logs"
+        ],
+        "pitfalls": [
+          "Masking applied only in the interface, with full values still in the API response, protects nothing."
+        ]
+      }
+    },
+    {
+      "code": "A.8.12",
+      "title": "Data leakage prevention",
+      "theme": "technological",
+      "purpose": "Sensitive data does not leave by the ordinary routes unnoticed.",
+      "guidance": {
+        "steps": [
+          "Identify the data that matters and its likely exit routes.",
+          "Apply detection or blocking on mail, uploads and removable media.",
+          "Tune to reduce false positives, or it will be switched off.",
+          "Define what happens when something is detected."
+        ],
+        "evidence_examples": [
+          "DLP policy configuration",
+          "Detection reports",
+          "Tuning and response records"
+        ],
+        "pitfalls": [
+          "Aggressive DLP that blocks legitimate work gets disabled within weeks."
+        ]
+      }
+    },
+    {
+      "code": "A.8.13",
+      "title": "Information backup",
+      "theme": "technological",
+      "purpose": "You can get the data back, and you have proved it.",
+      "guidance": {
+        "steps": [
+          "Back up according to the recovery objectives the business needs.",
+          "Keep copies isolated from production credentials, so ransomware cannot reach them.",
+          "Test restoration regularly and record the results.",
+          "Encrypt backups and control access to them."
+        ],
+        "evidence_examples": [
+          "Backup configuration and schedule",
+          "Restore test reports",
+          "Backup encryption settings"
+        ],
+        "pitfalls": [
+          "Backups reachable with production credentials are encrypted along with production.",
+          "A backup never restored is a hypothesis."
+        ]
+      }
+    },
+    {
+      "code": "A.8.14",
+      "title": "Redundancy of information processing facilities",
+      "theme": "technological",
+      "purpose": "Single points of failure are known and addressed where availability requires it.",
+      "guidance": {
+        "steps": [
+          "Identify single points of failure against availability requirements.",
+          "Build redundancy where justified by impact.",
+          "Test failover, including the failback.",
+          "Record accepted single points of failure."
+        ],
+        "evidence_examples": [
+          "Architecture diagrams showing redundancy",
+          "Failover test results"
+        ],
+        "pitfalls": [
+          "Failover tested but failback untested leaves you stuck in the degraded mode."
+        ]
+      }
+    },
+    {
+      "code": "A.8.15",
+      "title": "Logging",
+      "theme": "technological",
+      "purpose": "What happened is recorded, kept, and protected from the people who might want it changed.",
+      "guidance": {
+        "steps": [
+          "Decide what must be logged: authentication, privilege use, data access, changes.",
+          "Centralise logs away from the systems that produce them.",
+          "Protect logs against alteration and deletion.",
+          "Set retention from investigative and legal need.",
+          "Synchronise time across sources."
+        ],
+        "evidence_examples": [
+          "Logging standard",
+          "Central log platform configuration",
+          "Log integrity and retention settings"
+        ],
+        "pitfalls": [
+          "Logs stored only on the host are deleted by the attacker who compromises it.",
+          "Logging everything without retention planning fills storage and stops logging."
+        ]
+      }
+    },
+    {
+      "code": "A.8.16",
+      "title": "Monitoring activities",
+      "theme": "technological",
+      "purpose": "Logs are watched for signs of trouble, by something or someone.",
+      "guidance": {
+        "steps": [
+          "Define what anomalous looks like for your environment.",
+          "Alert on it, to a destination with a responder.",
+          "Tune alerts so real ones are not lost in noise.",
+          "Review detection coverage against known attack techniques."
+        ],
+        "evidence_examples": [
+          "Detection rules",
+          "Alert handling records",
+          "Coverage review"
+        ],
+        "pitfalls": [
+          "Collecting logs is not monitoring. Most organisations that were breached had the evidence in their logs."
+        ]
+      }
+    },
+    {
+      "code": "A.8.17",
+      "title": "Clock synchronization",
+      "theme": "technological",
+      "purpose": "Timestamps across systems agree, so events can be correlated.",
+      "guidance": {
+        "steps": [
+          "Synchronise all systems to a common, trusted time source.",
+          "Monitor for drift and alert on it.",
+          "Use a consistent timezone, ideally UTC, in logs."
+        ],
+        "evidence_examples": [
+          "NTP configuration",
+          "Drift monitoring"
+        ],
+        "pitfalls": [
+          "Unsynchronised clocks make an incident timeline unreconstructable and evidence disputable."
+        ]
+      }
+    },
+    {
+      "code": "A.8.18",
+      "title": "Use of privileged utility programs",
+      "theme": "technological",
+      "purpose": "Tools that can bypass controls are restricted and their use recorded.",
+      "guidance": {
+        "steps": [
+          "Identify utilities capable of overriding system or application controls.",
+          "Restrict who can run them and from where.",
+          "Log every use and review it.",
+          "Remove them where they are not needed."
+        ],
+        "evidence_examples": [
+          "Utility inventory",
+          "Access restrictions",
+          "Usage logs"
+        ],
+        "pitfalls": [
+          "Database clients with direct production access bypass every application-layer control."
+        ]
+      }
+    },
+    {
+      "code": "A.8.19",
+      "title": "Installation of software on operational systems",
+      "theme": "technological",
+      "purpose": "What runs in production got there deliberately.",
+      "guidance": {
+        "steps": [
+          "Restrict who may install software on production systems.",
+          "Install only from approved sources, through change control.",
+          "Keep a record of what is installed and roll back cleanly.",
+          "Verify integrity of packages before installation."
+        ],
+        "evidence_examples": [
+          "Installation procedure",
+          "Change records",
+          "Software inventory"
+        ],
+        "pitfalls": [
+          "Unverified packages from public registries are a direct supply chain route into production."
+        ]
+      }
+    },
+    {
+      "code": "A.8.20",
+      "title": "Networks security",
+      "theme": "technological",
+      "purpose": "Networks are designed and managed to control what can reach what.",
+      "guidance": {
+        "steps": [
+          "Document the network and its trust boundaries.",
+          "Default-deny between zones and justify each allowed path.",
+          "Secure management interfaces and keep them off the public internet.",
+          "Review firewall rules periodically and remove the obsolete ones."
+        ],
+        "evidence_examples": [
+          "Network diagrams",
+          "Firewall rule base with review records",
+          "Management access restrictions"
+        ],
+        "pitfalls": [
+          "Firewall rules accumulate; unreviewed rule bases eventually permit more than anyone intends."
+        ]
+      }
+    },
+    {
+      "code": "A.8.21",
+      "title": "Security of network services",
+      "theme": "technological",
+      "purpose": "Security properties of network services are agreed and verified, whoever provides them.",
+      "guidance": {
+        "steps": [
+          "Identify network services used and their security requirements.",
+          "Agree those requirements with providers.",
+          "Monitor that they are delivered."
+        ],
+        "evidence_examples": [
+          "Service agreements with security terms",
+          "Monitoring reports"
+        ],
+        "pitfalls": []
+      }
+    },
+    {
+      "code": "A.8.22",
+      "title": "Segregation of networks",
+      "theme": "technological",
+      "purpose": "Networks are divided so a compromise in one place does not reach everything.",
+      "guidance": {
+        "steps": [
+          "Segment by trust level and function.",
+          "Control and inspect traffic between segments.",
+          "Isolate the most sensitive environments.",
+          "Verify segmentation actually works by testing it."
+        ],
+        "evidence_examples": [
+          "Segmentation design",
+          "Inter-segment controls",
+          "Segmentation test results"
+        ],
+        "pitfalls": [
+          "Flat internal networks turn any foothold into full access; segmentation is often designed but not verified."
+        ]
+      }
+    },
+    {
+      "code": "A.8.23",
+      "title": "Web filtering",
+      "theme": "technological",
+      "purpose": "Access to known-malicious or inappropriate sites is restricted.",
+      "guidance": {
+        "steps": [
+          "Filter access to malicious and high-risk categories.",
+          "Keep filtering lists current.",
+          "Define how exceptions are requested and approved.",
+          "Combine with endpoint protection."
+        ],
+        "evidence_examples": [
+          "Filtering configuration",
+          "Blocked request reports",
+          "Exception process"
+        ],
+        "pitfalls": []
+      }
+    },
+    {
+      "code": "A.8.24",
+      "title": "Use of cryptography",
+      "theme": "technological",
+      "purpose": "Encryption is used deliberately, with managed keys, rather than ad hoc.",
+      "guidance": {
+        "steps": [
+          "Write a cryptography policy: approved algorithms, key lengths, use cases.",
+          "Manage keys through their life: generation, storage, rotation, destruction.",
+          "Separate key custody from data custody.",
+          "Plan for algorithm change; today's strong choice will not stay strong."
+        ],
+        "evidence_examples": [
+          "Cryptography policy",
+          "Key management procedure",
+          "Key inventory with rotation dates"
+        ],
+        "pitfalls": [
+          "Keys stored beside the data they protect provide no protection against the likely attacker.",
+          "Key management, not algorithm choice, is where cryptography usually fails."
+        ]
+      }
+    },
+    {
+      "code": "A.8.25",
+      "title": "Secure development life cycle",
+      "theme": "technological",
+      "purpose": "Security is part of how software is built, at every stage.",
+      "guidance": {
+        "steps": [
+          "Define security activities per development phase.",
+          "Require threat modelling for significant changes.",
+          "Separate development, test and production.",
+          "Train developers on secure coding for the stack they use."
+        ],
+        "evidence_examples": [
+          "SDLC documentation",
+          "Threat models",
+          "Developer training records"
+        ],
+        "pitfalls": [
+          "Security as a final gate becomes a list of accepted risks under release pressure."
+        ]
+      }
+    },
+    {
+      "code": "A.8.26",
+      "title": "Application security requirements",
+      "theme": "technological",
+      "purpose": "Security requirements are specified before building, so they can be tested.",
+      "guidance": {
+        "steps": [
+          "Derive requirements from data sensitivity and threat model.",
+          "Specify authentication, authorisation, validation, logging and error handling.",
+          "Make requirements testable and test them.",
+          "Cover APIs as first-class, not as an afterthought."
+        ],
+        "evidence_examples": [
+          "Security requirements per application",
+          "Test cases mapped to requirements"
+        ],
+        "pitfalls": [
+          "Requirements written as 'must be secure' cannot be verified and will not be."
+        ]
+      }
+    },
+    {
+      "code": "A.8.27",
+      "title": "Secure system architecture and engineering principles",
+      "theme": "technological",
+      "purpose": "Systems are designed on stated principles rather than assembled by habit.",
+      "guidance": {
+        "steps": [
+          "Adopt and write down principles: least privilege, defence in depth, fail secure, minimise trust.",
+          "Apply them in design reviews and record the decisions.",
+          "Revisit when the threat landscape changes."
+        ],
+        "evidence_examples": [
+          "Architecture principles document",
+          "Design review records with decisions"
+        ],
+        "pitfalls": [
+          "Principles nobody references during design are documentation, not engineering."
+        ]
+      }
+    },
+    {
+      "code": "A.8.28",
+      "title": "Secure coding",
+      "theme": "technological",
+      "purpose": "Code is written and reviewed so that known classes of flaw do not recur.",
+      "guidance": {
+        "steps": [
+          "Adopt secure coding standards for each language in use.",
+          "Automate what can be automated: linters, static analysis, dependency scanning in CI.",
+          "Require review by someone other than the author.",
+          "Feed vulnerabilities found back into standards and training."
+        ],
+        "evidence_examples": [
+          "Coding standards",
+          "Static analysis and dependency scan results in CI",
+          "Code review records"
+        ],
+        "pitfalls": [
+          "Scanners that nobody acts on train developers to ignore security output.",
+          "Review that checks style but not authorisation logic misses the flaws that matter."
+        ]
+      }
+    },
+    {
+      "code": "A.8.29",
+      "title": "Security testing in development and acceptance",
+      "theme": "technological",
+      "purpose": "Security is tested before release, not discovered afterwards.",
+      "guidance": {
+        "steps": [
+          "Define security testing per release type.",
+          "Automate regression tests for security behaviour, especially authorisation.",
+          "Use independent testing for significant releases.",
+          "Set criteria that actually block a release."
+        ],
+        "evidence_examples": [
+          "Test plans and results",
+          "Automated security test suite",
+          "Release gate criteria"
+        ],
+        "pitfalls": [
+          "Acceptance criteria that can be waived under deadline are not criteria."
+        ]
+      }
+    },
+    {
+      "code": "A.8.30",
+      "title": "Outsourced development",
+      "theme": "technological",
+      "purpose": "Code written by others meets your security requirements and you can verify it.",
+      "guidance": {
+        "steps": [
+          "Set security requirements in the contract, including the right to test.",
+          "Require evidence of their secure development practices.",
+          "Review and test delivered code rather than trusting it.",
+          "Agree IP, escrow and handover terms."
+        ],
+        "evidence_examples": [
+          "Development contracts with security terms",
+          "Code review and test results",
+          "Supplier practice evidence"
+        ],
+        "pitfalls": [
+          "Accepting delivered code without review imports both its flaws and its dependencies."
+        ]
+      }
+    },
+    {
+      "code": "A.8.31",
+      "title": "Separation of development, test and production environments",
+      "theme": "technological",
+      "purpose": "Environments are separate, so a mistake in one cannot damage another.",
+      "guidance": {
+        "steps": [
+          "Separate environments technically, including credentials and networks.",
+          "Control promotion between them.",
+          "Restrict who can reach production.",
+          "Never use real production data in development without protection."
+        ],
+        "evidence_examples": [
+          "Environment architecture",
+          "Access controls per environment",
+          "Promotion process"
+        ],
+        "pitfalls": [
+          "Shared credentials across environments make separation nominal.",
+          "Copying production data to test is the most common privacy breach in engineering teams."
+        ]
+      }
+    },
+    {
+      "code": "A.8.32",
+      "title": "Change management",
+      "theme": "technological",
+      "purpose": "Changes are assessed, approved and reversible.",
+      "guidance": {
+        "steps": [
+          "Define the change process, with a proportionate path for low-risk changes.",
+          "Assess security impact as part of approval.",
+          "Require tested rollback.",
+          "Define emergency changes and review them afterwards."
+        ],
+        "evidence_examples": [
+          "Change procedure",
+          "Change records with approvals",
+          "Emergency change reviews"
+        ],
+        "pitfalls": [
+          "A heavyweight process for every change drives people to route around it; tiering is what makes it hold."
+        ]
+      }
+    },
+    {
+      "code": "A.8.33",
+      "title": "Test information",
+      "theme": "technological",
+      "purpose": "Data used for testing is chosen and protected so testing does not create exposure.",
+      "guidance": {
+        "steps": [
+          "Prefer synthetic or anonymised data.",
+          "Where production data must be used, authorise it, mask it, and time-limit it.",
+          "Apply production-level controls to any environment holding real data.",
+          "Delete test data when finished."
+        ],
+        "evidence_examples": [
+          "Test data policy",
+          "Anonymisation procedure",
+          "Authorisation records for production data use"
+        ],
+        "pitfalls": [
+          "Test environments with real customer data and relaxed controls are a frequent breach source."
+        ]
+      }
+    },
+    {
+      "code": "A.8.34",
+      "title": "Protection of information systems during audit testing",
+      "theme": "technological",
+      "purpose": "Audit and testing activity does not itself disrupt or expose production.",
+      "guidance": {
+        "steps": [
+          "Agree audit scope, timing and methods in advance.",
+          "Restrict auditor access to read-only where possible.",
+          "Supervise and log testing activity.",
+          "Agree rules of engagement for anything intrusive."
+        ],
+        "evidence_examples": [
+          "Audit plans with agreed scope",
+          "Auditor access records",
+          "Rules of engagement"
+        ],
+        "pitfalls": [
+          "Unscoped penetration testing against production has caused outages that were themselves the incident."
+        ]
+      }
+    }
+  ]
+}

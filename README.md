@@ -1,0 +1,362 @@
+# Baseline
+
+An ISO/IEC 27001 compliance platform that tells an organisation what to do,
+and refuses to show a number it cannot stand behind.
+
+Rails 8.1 API, React 19 frontend, PostgreSQL 16. Ships with the complete
+ISO/IEC 27001:2022 structure — all 93 Annex A controls with written
+implementation guidance, and clauses 4 to 10 of the management system — plus
+SOC 2, NIST CSF 2.0 and CIS Controls v8 for crosswalk.
+
+## What this is, honestly
+
+This space is crowded. [Vanta](https://www.vanta.com), Drata, Secureframe,
+Sprinto and Scrut sell this commercially, and there are at least eight active
+open-source alternatives, including [Probo](https://github.com/getprobo/probo),
+[OpenGRC](https://github.com/LeeMangold/OpenGRC) and
+[ComplianceOS](https://github.com/Sectutor/ComplianceOS). Some claim several
+hundred integrations. Baseline has one real one. On feature count it loses to
+all of them, and would continue to.
+
+It is not an attempt to win on breadth. It is an argument about two things
+most of these tools get wrong, implemented rather than asserted.
+
+**One: a compliance number is only as good as the pipeline behind it.** The
+recurring complaint about tools in this category is that
+[collection fails silently](https://www.itsecurityguru.org/2026/09/04/compliance-teams-have-gone-continuous-but-their-evidence-gathering-hasnt-caught-up/)
+— a token expires, a permission changes, the feed stops, nobody is told, and
+the last good result keeps rendering green. A survey found 48% of
+organisations describe themselves as continuously audit-ready while
+[67% still gather evidence by hand](https://securitybrief.news/story/us-survey-finds-audit-ready-claims-mask-manual-compliance).
+
+So coverage here is three numbers, each lower than the last:
+
+| | |
+|---|---|
+| **Implemented** | What a client puts on a slide |
+| **Evidenced** | Implemented, with unexpired evidence attached |
+| **Verifiable** | Evidenced, and the source of that evidence is still reporting |
+
+In the seeded data those are 48.9%, 42.4% and 40.2%. The third number falls
+on its own when a connector stops answering, and names the connector that
+caused it. Evidence tracking and freshness reporting are not novel — Drata
+ships an [evidence freshness report](https://developers.drata.com/developer-portal/v2/skills/compliance-and-audit-readiness/drata-evidence-report/)
+and [renewal dates](https://help.drata.com/en/articles/6163983-evidence-renewal-date).
+What is unusual is treating a dead *source* as invalidating the evidence it
+produced, so the dashboard degrades loudly instead of holding steady.
+
+**Two: a control list without guidance is not help.** Telling an organisation
+that A.8.13 is not implemented tells it that it is failing, not what to do.
+Every one of the 93 Annex A controls here carries what it is for, the steps to
+implement it, the evidence an auditor will expect, and where it usually goes
+wrong — 338 steps, 253 evidence examples and 101 pitfalls in total.
+
+## What good evidence actually is
+
+Attaching a file is not evidence. Auditors reject evidence for specific,
+repeatable reasons: a screenshot with no date, a filtered view presented as a
+whole population, one day of a twelve-month period, nobody approved it, or it
+was assembled the morning of the audit.
+
+Those are checkable conditions, so they are modelled as conditions rather
+than described in a guidance paragraph nobody reads. Every Annex A control
+carries an `EvidenceRequirement`: an artefact type, a validity period, the
+attributes the record must carry, what the artefact must show, and why this
+kind of evidence commonly gets rejected.
+
+| The specification says | The assessment checks |
+|---|---|
+| `requires_approval` | A named approver and an approval date |
+| `requires_period` | A date range, and whether it is long enough to show consistent operation |
+| `requires_sample` | The population and the sample size, against a 10%-or-25-items floor |
+| `requires_source_system` | The system it came from, so it can be reproduced |
+| `validity_days` | Age against what this artefact type allows — distinct from the record's own expiry |
+
+Each artefact then gets a verdict: **meets the specification**, **needs work**,
+or **would be rejected**. One check has no equivalent elsewhere: evidence
+approved *after* it was collected, which is the signature of an artefact
+assembled for the audit rather than produced during normal operation. It is
+advisory rather than blocking, because loose date-keeping explains it as
+easily as bad faith.
+
+### Frameworks ask different things of the same artefact
+
+All 140 controls across ISO 27001, SOC 2, NIST CSF 2.0 and CIS v8 carry a
+specification. They are not copies of each other, because the frameworks do
+not want the same thing:
+
+| Framework | What it changes, and why |
+|---|---|
+| **SOC 2** | Forces period coverage and sampling. Type II tests whether a control *operated throughout* a period — a configuration export proving it was correct on one afternoon satisfies ISO and fails SOC 2 |
+| **CIS v8** | Forces a named source system and caps validity at 90 days. It is an implementation benchmark: what matters is that the configuration is current and reproducible |
+| **NIST CSF** | Takes the defaults, and asks for the outcome achieved rather than the activity performed |
+| **ISO 27001** | The archetype defaults: certification at a point in time, with surveillance after |
+
+The exemptions matter as much as the rules. A policy is in force or it is
+not; it does not cover a date range, so forcing a period on it would produce
+a finding nobody could ever clear. `spec/seeds/evidence_specification_rules_spec.rb`
+checks that every exempted name is a real archetype — a typo there would fail
+silently and tell somebody their security policy must state the period it
+covers.
+
+The same spec enforces that an exemption also strips the explanatory note.
+Leaving it attached produced exactly one self-contradicting panel during
+development: exempt from period coverage, and told in the next line that it
+must cover a period.
+
+**What it refuses to do is read the artefact.** It cannot tell whether a
+policy document says what it should, and does not pretend to. The `must_show`
+criteria are handed back for a human to check, never silently scored. Claiming
+to grade content nobody parsed would be the same overclaiming this project
+exists to argue against, and `spec/services/evidence/assessment_spec.rb` pins
+that behaviour alongside the rest.
+
+Specifications are built from 14 artefact archetypes rather than 93 bespoke
+definitions, because the criteria for "an approved policy" do not change with
+the control it serves, and duplicating them thirty times would guarantee they
+drift. Control-specific additions are layered where they genuinely differ —
+A.8.13 requires a restoration actually performed, not merely that backups ran.
+
+## Clauses and controls are connected
+
+They are not two parallel lists, and modelling them as if they were is a
+common mistake.
+
+**Clause 6.1.3 is where Annex A comes from.** You determine the controls your
+risk treatment needs, compare that set against Annex A to confirm nothing was
+missed, and record the result as the Statement of Applicability. Annex A is a
+completeness check serving that clause, not a separate programme.
+
+**Several clauses are discharged in practice by specific controls.** Clause
+7.2 (competence) is met by A.6.3 (training). Clause 9.1 (monitoring) by A.8.16
+and A.8.15. Clause 10.2 (corrective action) by A.5.27. Clause 9.2.1 (internal
+audit) by A.5.35.
+
+`ClauseControlLink` records these with a relation:
+
+| Relation | Meaning |
+|---|---|
+| `satisfies` | Implementing this control is substantially how the clause is met |
+| `supports` | Contributes, but does not on its own discharge the clause |
+| `evidences` | Produces the records the clause requires |
+
+That distinction earns its keep. A clause recorded as **established** while a
+`satisfies` control is unimplemented is a **contradiction** — not outstanding
+work, but a claim the evidence does not support, and the sort of thing an
+auditor finds by reading the two together. Readiness reports those separately
+and ahead of ordinary gaps.
+
+Only `satisfies` links produce a contradiction. A `supports` link is reported
+as context, because treating a partial contribution as a hard dependency would
+generate confident false findings — precisely the failure this project argues
+against. `spec/services/iso/clause_control_link_spec.rb` pins both directions.
+
+The seed ships one real contradiction, for the same reason it ships a dead
+connector: clause 7.5.3 is recorded as established while A.5.33, protection of
+records, is only partial.
+
+## Copyright
+
+**No text from the ISO/IEC 27001 standard is reproduced in this repository.**
+Control and clause numbering and titles are factual and widely published. All
+purpose statements, implementation steps, evidence examples and pitfalls are
+original, written for this project. The standard itself is copyrighted by ISO
+and must be purchased from them or a national member body.
+
+This matters practically: a public repository containing the standard's text
+would be a copyright infringement regardless of intent.
+
+## Running it
+
+```
+docker compose up --build
+```
+
+Then open <http://localhost:5173>. The API is on 3999.
+
+Without Docker, with Ruby, Node and PostgreSQL already present:
+
+```
+bin/setup
+```
+
+Seeded accounts, all with the password `password123`:
+
+| Account | What it shows |
+|---|---|
+| `admin@northwind-health.test` | Full access |
+| `auditor@northwind-health.test` | Read-only role, enforced server-side |
+| `admin@kestrel-payments.test` | A second tenant, to see the isolation |
+
+## What is worth looking at
+
+**Collection that fails loudly**
+(`app/models/connector.rb`, `app/services/collectors/`). A connector that has
+not completed a successful run inside its expected window is stale, and the
+evidence it produced becomes unverifiable even though it has not expired.
+`last_success_at` moves only on an actual success — that single rule is what
+makes a dead pipeline visible. A collector that cannot authenticate reports
+`unconfigured` rather than falling back to a stub that passes.
+`spec/models/connector_health_spec.rb` is the proof.
+
+**Readiness, not a score** (`app/services/iso/readiness.rb`). An organisation
+at 95% of Annex A still fails certification if it has never run an internal
+audit, because clause 9.2 is a requirement and Annex A is a menu. Readiness is
+assessed against the clauses first, and returns an ordered list of blockers
+with the next action for each, rather than a percentage that invites the
+reader to feel nearly done.
+
+**Coverage across a period** (`app/services/coverage/period.rb`). SOC 2 Type II
+asks whether a control operated throughout a window, which a point-in-time
+dashboard cannot answer. Evidence intervals are merged and subtracted from the
+window; what remains is the days the control had nothing behind it. Adjacent
+intervals join, because evidence expiring on the 15th and replaced on the 16th
+is not a gap, and reporting it as one trains people to ignore the report.
+
+**An audit log that can prove it was not edited**
+(`app/models/audit_event.rb`). Each event stores a SHA-256 digest over its own
+content plus the previous event's digest. `GET /api/v1/audit/verify` walks the
+chain and reports the sequence number where it first breaks.
+`spec/models/audit_chain_spec.rb` edits rows with raw SQL — content, a deleted
+event, a forged insert — and asserts each is caught. It detects tampering; it
+does not prevent it, and an attacker with write access could recompute the
+chain. Preventing that needs the digests published somewhere they do not
+control, which is out of scope and said here rather than glossed over.
+
+**Tenant isolation** (`app/models/concerns/tenant_scoped.rb`). Every
+tenant-owned model carries a `default_scope` keyed to the current request's
+tenant, and querying one with no tenant set raises rather than returning
+everything. Cross-tenant reads require `unscoped_across_tenants`, which is
+greppable in review.
+
+**Statement of Applicability** (`app/services/iso/statement_of_applicability.rb`).
+The central ISO document: all 93 controls, whether each applies, and why. The
+two ways it fails are a missing row and an exclusion without justification.
+The second is prevented by a database check constraint, so a console session
+cannot bypass it; the first is detected by comparing rows present against the
+catalogue rather than iterating over what exists.
+
+**Crosswalk leverage** (`app/services/controls/leverage.rb`). Ranks open
+controls by how many frameworks one piece of work would advance, and separately
+lists controls whose equivalent is already implemented elsewhere — work already
+done that nobody has claimed. `equivalent` and `partial` are never summed.
+
+## Architecture
+
+```
+api/     Rails 8.1, API-only
+  app/models/concerns/tenant_scoped.rb   the tenancy fence
+  app/policies/                          Pundit, default-deny
+  app/services/collectors/               evidence collection, and its health
+  app/services/coverage/                 point-in-time and period coverage
+  app/services/iso/                      readiness, Statement of Applicability
+  db/seed_data/                          catalogues and guidance, JSON/YAML
+web/     React 19, Vite, TypeScript, TanStack Query
+```
+
+### Data model
+
+Shared across tenants: `Framework` → `Control`, `Clause`, and `ControlMapping`
+for the crosswalk. Every tenant is assessed against the same ISO text, so the
+catalogue is not duplicated per tenant.
+
+Owned by a tenant: `ControlAdoption` (this tenant's SoA entry for one control),
+`ClauseAdoption`, `Evidence`, `Connector`, `CollectionRun`, `Risk`,
+`AuditEvent`, `User`.
+
+Clause status has four values rather than reusing the control statuses: a
+control is implemented or not, while a clause is *established* when it exists
+and runs and *verified* once an internal audit has confirmed it works. Those
+are different claims, and conflating them is how an organisation concludes
+clause 9.2 is done because somebody wrote a plan.
+
+### API
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/v1/sessions` | Returns a 12-hour bearer token |
+| GET | `/api/v1/dashboard` | Three coverage numbers, risk bands, activity |
+| GET | `/api/v1/iso/readiness` | Blockers and next actions |
+| GET | `/api/v1/iso/soa` | Statement of Applicability |
+| GET/PATCH | `/api/v1/iso/clauses` | Clauses 4–10 with guidance and linked controls |
+| GET | `/api/v1/coverage/period?from=&to=` | Per-control gap days |
+| GET | `/api/v1/controls/leverage` | Crosswalk leverage and claimable work |
+| GET | `/api/v1/audit/verify` | Walks the hash chain |
+| GET/POST | `/api/v1/connectors` | Source health; `:id/collect` runs one |
+| GET/POST/PATCH | `/api/v1/risks` | No delete route, by design |
+
+## Security
+
+- Bearer tokens carry a user id and an expiry, never a tenant id. A token
+  asserting its own tenant would let a tampered payload choose what to read.
+- Login returns one message for every failure. Distinguishing "no such tenant"
+  from "wrong password" discloses which organisations exist on the platform.
+- Pundit policies are default-deny, so a new endpoint without a policy fails
+  closed.
+- Connector credentials are read from the environment, never stored in the
+  config column. A token in a database row is a token in every backup and
+  every replica.
+- CORS origins come from an environment variable, not a wildcard.
+- `bundle exec brakeman` runs in CI.
+
+## Tests
+
+```
+cd api && bundle exec rspec
+```
+
+145 examples. The ones that may not be skipped:
+
+| File | Covers |
+|---|---|
+| `models/tenant_isolation_spec.rb` | No leaks by query, by id, or through joins |
+| `models/connector_health_spec.rb` | A dead source makes the number fall |
+| `models/audit_chain_spec.rb` | Rows edited in raw SQL are detected |
+| `services/coverage/period_spec.rb` | Interval merging, hand-checkable |
+| `services/iso/readiness_spec.rb` | Clause gaps outrank control coverage |
+| `requests/risks_spec.rb` | 401 unauthenticated, 404 cross-tenant, 403 auditor |
+| `requests/sessions_spec.rb` | All four failure modes answer identically |
+| `services/controls/leverage_spec.rb` | Partial overlaps never counted as equivalent |
+| `services/iso/clause_control_link_spec.rb` | Clause claims checked against the controls behind them |
+| `services/evidence/assessment_spec.rb` | Every rejection reason, and the refusal to grade unread content |
+| `seeds/evidence_specification_rules_spec.rb` | Framework rules are coherent and exemptions do not contradict themselves |
+
+## Decisions, including what was rejected
+
+**Row-scoped tenancy, not a schema per tenant.** Schema-per-tenant makes every
+migration O(tenants) and rules out the cross-tenant queries this product exists
+to answer.
+
+**Two demo tenants in the seed, not one.** With a single tenant a missing
+`WHERE` clause returns exactly the right answer, and every isolation bug hides
+until production.
+
+**Clauses modelled separately from controls, then explicitly linked.** Most
+tools in this category model Annex A only. Annex A is the menu; clauses 4–10
+are what you are certified against, and they are where first-time applicants
+actually fail. Keeping them as separate tables with a typed join is what makes
+the contradiction check possible — merging them would lose the distinction
+between a requirement and the control chosen to meet it.
+
+**A deliberately stale connector in the seed.** A demo where everything is
+healthy cannot show the one thing this product does differently.
+
+**No delete route for risks.** A deleted risk is an unanswerable question at
+audit time.
+
+**No Devise.** One login endpoint does not justify the dependency surface.
+
+**A counter column rather than `MAX(reference)`.** Deriving the next reference
+from the highest existing one reuses a number once the highest risk is deleted.
+
+## Known gaps
+
+- One real connector (GitHub branch protection). The second is a stub that
+  raises rather than pretending to pass.
+- Evidence stores a `storage_key` and checksum but no upload pipeline.
+- Sidekiq is wired up, but the expiry and health sweeps are not yet scheduled.
+  They run correctly when invoked and are covered by specs.
+- Guidance is written for the 93 ISO controls. SOC 2, NIST CSF and CIS are
+  imported as code and title only, and the UI says so rather than implying
+  uniform depth.
+- No pagination. At 93 controls per framework it is not yet the bottleneck.
