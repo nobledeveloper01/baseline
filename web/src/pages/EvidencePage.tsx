@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
+import { Pager } from "../components/Pager";
 import type { Assessment, Evidence } from "../api/types";
 
 const VERDICT_STYLE: Record<Assessment["verdict"], { colour: string; bg: string }> = {
@@ -13,28 +14,32 @@ const VERDICT_STYLE: Record<Assessment["verdict"], { colour: string; bg: string 
 export function EvidencePage() {
   const [filter, setFilter] = useState<"all" | "live" | "expiring" | "problems">("all");
   const [openId, setOpenId] = useState<number | null>(null);
+  const [page, setPage] = useState(1);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["evidences", filter],
-    queryFn: () => api.evidences(
-      filter === "live" ? { live: true }
-      : filter === "expiring" ? { expiring_within: 30 }
-      : {},
-    ),
+    queryKey: ["evidences", filter, page],
+    queryFn: () => api.evidences({
+      ...(filter === "live" ? { live: true } : {}),
+      ...(filter === "expiring" ? { expiring_within: 30 } : {}),
+      ...(filter === "problems" ? { verdict: "problems" as const } : {}),
+      page,
+    }),
+    // Held only across a page change. Across a filter change it would show
+    // the previous filter's rows under the new filter's heading.
+    placeholderData: (previous, previousQuery) => {
+      const key = previousQuery?.queryKey as unknown[] | undefined;
+      return key?.[1] === filter ? previous : undefined;
+    },
   });
 
-  // Filtered client-side: "would it survive an auditor" is a judgement the
-  // assessor makes per record, not a query the index endpoint supports.
-  const rows = (data?.evidences ?? []).filter((e) =>
-    filter === "problems"
-      ? e.assessment.verdict === "would be rejected" ||
-        e.assessment.verdict === "needs work"
-      : true,
-  );
+  // Every filter is the server's now, the verdict one included. Filtering
+  // here as well would filter the page rather than the list.
+  const rows = data?.evidences ?? [];
 
-  const rejected = (data?.evidences ?? []).filter(
-    (e) => e.assessment.verdict === "would be rejected",
-  ).length;
+  // Counted over the whole selection rather than the page, and before the
+  // verdict filter, so the banner can still say how many would be rejected
+  // while the reader is looking at everything.
+  const rejected = data?.summary.rejected ?? 0;
 
   return (
     <>
@@ -55,12 +60,19 @@ export function EvidencePage() {
 
       <div className="toolbar">
         <select value={filter} aria-label="Filter evidence"
-          onChange={(e) => setFilter(e.target.value as typeof filter)}>
+          onChange={(e) => {
+            setFilter(e.target.value as typeof filter);
+            setPage(1);
+            setOpenId(null);
+          }}>
           <option value="all">All evidence</option>
           <option value="problems">Would not pass as-is</option>
           <option value="live">Unexpired only</option>
           <option value="expiring">Lapsing within 30 days</option>
         </select>
+        <span className="muted" style={{ fontSize: "var(--t-xs)" }}>
+          {data ? `${data.total.toLocaleString()} artefacts` : "\u2026"}
+        </span>
       </div>
 
       <div className="card" style={{ padding: "12px 4px" }}>
@@ -111,6 +123,11 @@ export function EvidencePage() {
           <div className="state">Nothing matches that filter.</div>
         )}
       </div>
+
+      {data && (
+        <Pager page={data.page} pages={data.pages} total={data.total}
+               perPage={data.per_page} label="artefacts" onPage={setPage} />
+      )}
     </>
   );
 }

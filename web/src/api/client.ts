@@ -4,7 +4,7 @@ import type {
   ChainStatus,
   ControlAdoption,
   Dashboard,
-  Evidence,
+  EvidencePage,
   FrameworkSummary,
   LicenceStatus,
   ManagedUser,
@@ -136,12 +136,18 @@ export const api = {
       body: JSON.stringify({ control_adoption }),
     }),
 
-  evidences: (params: { live?: boolean; expiring_within?: number } = {}) => {
-    const q = new URLSearchParams(
-      Object.entries(params).filter(([, v]) => v != null)
-        .map(([k, v]) => [k, String(v)]),
-    );
-    return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
+  evidences: (
+    params: {
+      live?: boolean; expiring_within?: number;
+      verdict?: "problems"; page?: number;
+    } = {},
+  ) => {
+    const q = new URLSearchParams();
+    if (params.live) q.set("live", "true");
+    if (params.expiring_within) q.set("expiring_within", String(params.expiring_within));
+    if (params.verdict) q.set("verdict", params.verdict);
+    if (params.page && params.page > 1) q.set("page", String(params.page));
+    return request<EvidencePage>(`/evidences${q.size ? `?${q}` : ""}`);
   },
 
   licence: () => request<LicenceStatus>("/licence"),

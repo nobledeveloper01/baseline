@@ -288,6 +288,21 @@ export interface RoleOption {
   description: string;
 }
 
+export interface EvidencePage {
+  evidences: Evidence[];
+  summary: {
+    total: number;
+    rejected: number;
+    needs_work: number;
+    meets: number;
+    no_specification: number;
+  };
+  page: number;
+  pages: number;
+  total: number;
+  per_page: number;
+}
+
 export interface AdoptionPage {
   adoptions: ControlAdoption[];
   summary: Dashboard["coverage"];

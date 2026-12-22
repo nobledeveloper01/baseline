@@ -56,6 +56,13 @@ FactoryBot.define do
     inherent_impact { 3 }
   end
 
+  factory :evidence_requirement do
+    control
+    artefact_type { "approved_policy" }
+    summary { "An approved policy covering the control." }
+    validity_days { 365 }
+  end
+
   factory :evidence do
     # No tenant here on purpose. TenantScoped stamps Current.tenant on
     # validation; a factory that minted its own would never match it. Pass

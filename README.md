@@ -258,6 +258,22 @@ A.10 comes before A.9 and 1.10 before 1.2. Offset paging with no ORDER BY is
 undefined: it works until the planner changes its mind, and then a control
 goes missing between two pages and nobody finds out until an audit.
 
+Evidence pages the same way, with one difference worth stating. Its "would
+not pass as-is" filter is a verdict computed per artefact, and that verdict
+cannot become a column: it depends on the control's evidence specification
+*and* on today's date, so a stored copy would be wrong by the next morning.
+Writing the rule in SQL as well as in Ruby would mean two copies of it
+drifting apart. So the tenant's evidence is graded in Ruby and paged after —
+fine for the hundreds or low thousands of artefacts a tenant accumulates, and
+not fine for millions. The fix at that point is a nightly materialised
+verdict with the date dependency made explicit, not a cleverer query.
+
+Paging that screen exposed three preloads it had always been missing —
+evidence specifications, connectors and frameworks — each costing a query per
+artefact. Forty-one artefacts took forty-five queries; they now take five.
+A test asserts the cost does not grow with the number of rows, because an
+N+1 is invisible at seed scale and ruinous at real scale.
+
 ### Licensing
 
 Baseline is sold to run on the customer's own infrastructure, so it has to be
