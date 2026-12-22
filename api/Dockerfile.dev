@@ -3,7 +3,7 @@
 # run the test suite inside the container.
 # Pinned to match .ruby-version so the container and a local checkout cannot
 # drift. Bump both together.
-ARG RUBY_VERSION=4.0.5
+ARG RUBY_VERSION=4.0.10
 FROM docker.io/library/ruby:$RUBY_VERSION-slim
 
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
