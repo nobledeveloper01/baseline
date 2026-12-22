@@ -1,12 +1,50 @@
 # Baseline
 
-An ISO/IEC 27001 compliance platform that tells an organisation what to do,
-and refuses to show a number it cannot stand behind.
+**An ISO/IEC 27001 compliance platform that tells an organisation what to do,
+and refuses to show a number it cannot stand behind.**
 
 Rails 8.1 API, React 19 frontend, PostgreSQL 16. Ships with the complete
 ISO/IEC 27001:2022 structure — all 93 Annex A controls with written
 implementation guidance, and clauses 4 to 10 of the management system — plus
 SOC 2, NIST CSF 2.0 and CIS Controls v8 for crosswalk.
+
+Most tools in this category report one number: how many controls have been
+ticked. Baseline reports three — implemented, evidenced, and **verifiable** —
+and the third falls on its own when a connector stops reporting. A control
+nobody can prove is not a control that passed.
+
+| | |
+|---|---|
+| Frameworks | 4 — ISO/IEC 27001, SOC 2, NIST CSF 2.0, CIS Controls v8 |
+| Controls | 413, of which 93 carry written implementation guidance |
+| Evidence specifications | 413 — every control states what would be accepted |
+| Management system clauses | 37, covering ISO clauses 4 to 10 |
+| Tests | 276 examples across 27 files, 0 failures |
+| Static analysis | rubocop clean, brakeman 0 warnings |
+| Application code | 66 Ruby files, 21 TypeScript files |
+
+```
+docker compose up --build        # then http://localhost:5173
+```
+
+## Contents
+
+- [What this is, honestly](#what-this-is-honestly)
+- [What good evidence actually is](#what-good-evidence-actually-is)
+- [Clauses and controls are connected](#clauses-and-controls-are-connected)
+- [Running it](#running-it)
+- [Access is administered, not assumed](#access-is-administered-not-assumed)
+- [Reading the audit log](#reading-the-audit-log)
+- [Long lists](#long-lists)
+- [Licensing](#licensing)
+- [What is worth looking at](#what-is-worth-looking-at)
+- [Architecture](#architecture)
+- [Security](#security)
+- [Tests](#tests)
+- [Decisions, including what was rejected](#decisions-including-what-was-rejected)
+- [Known gaps](#known-gaps)
+- [Status](#status)
+- [Copyright and licence](#copyright-and-licence)
 
 ## What this is, honestly
 
@@ -155,17 +193,6 @@ The seed ships one real contradiction, for the same reason it ships a dead
 connector: clause 7.5.3 is recorded as established while A.5.33, protection of
 records, is only partial.
 
-## Copyright
-
-**No text from the ISO/IEC 27001 standard is reproduced in this repository.**
-Control and clause numbering and titles are factual and widely published. All
-purpose statements, implementation steps, evidence examples and pitfalls are
-original, written for this project. The standard itself is copyrighted by ISO
-and must be purchased from them or a national member body.
-
-This matters practically: a public repository containing the standard's text
-would be a copyright infringement regardless of intent.
-
 ## Running it
 
 ```
@@ -188,7 +215,7 @@ Seeded accounts, all with the password `demo-password`:
 | `auditor@northwind-health.test` | Read-only role, enforced server-side |
 | `admin@kestrel-payments.test` | A second tenant, to see the isolation |
 
-### Access is administered, not assumed
+## Access is administered, not assumed
 
 Users are tenant-owned like every other record. That was not always true: for
 as long as users were only ever loaded one at a time during sign-in, the
@@ -219,7 +246,7 @@ A deactivated account fails sign-in with the same message as a wrong
 password. Saying "this account was disabled" confirms the address belongs to
 a real person at a real organisation.
 
-### Reading the log
+## Reading the audit log
 
 The **Audit log** screen is readable by every role, auditors included. A
 tamper-evident record that the audited party could keep to themselves would
@@ -237,7 +264,7 @@ Paging is by sequence rather than offset. The sequence is already monotonic
 per tenant, so a cursor cannot skip or repeat an entry while new ones are
 being appended underneath a reader.
 
-### Long lists
+## Long lists
 
 The controls list is 413 rows across four catalogues, so it is paged in the
 database rather than in the browser. Three things had to move with it, and
@@ -274,7 +301,7 @@ artefact. Forty-one artefacts took forty-five queries; they now take five.
 A test asserts the cost does not grow with the number of rows, because an
 N+1 is invisible at seed scale and ruinous at real scale.
 
-### Licensing
+## Licensing
 
 Baseline is sold to run on the customer's own infrastructure, so it has to be
 able to check its own licence with no network and no vendor secret on their
@@ -474,7 +501,30 @@ from the highest existing one reuses a number once the highest risk is deleted.
 - Evidence stores a `storage_key` and checksum but no upload pipeline.
 - Sidekiq is wired up, but the expiry and health sweeps are not yet scheduled.
   They run correctly when invoked and are covered by specs.
-- Guidance is written for the 93 ISO controls. SOC 2, NIST CSF and CIS are
-  imported as code and title only, and the UI says so rather than implying
-  uniform depth.
-- No pagination. At 93 controls per framework it is not yet the bottleneck.
+- Written guidance covers the 93 ISO controls. SOC 2, NIST CSF and CIS carry
+  code, title and an evidence specification, but not the per-control purpose
+  and implementation steps. The UI says so rather than implying uniform depth.
+- Evidence is graded in Ruby and paged after, which is right for thousands of
+  artefacts and wrong for millions. See [Long lists](#long-lists).
+
+## Status
+
+Feature-complete for the argument it is making, and running. The three coverage
+numbers, the evidence assessor, the hash-chained audit log, the clause-to-control
+map, tenant isolation and the licensing system all work and are covered by tests.
+One connector is real; the second is a stub that raises rather than reporting a
+pass it cannot support.
+
+It is a portfolio project rather than a product with customers, and
+[Known gaps](#known-gaps) is the honest list of what that means.
+
+## Copyright and licence
+
+**No text from the ISO/IEC 27001 standard is reproduced in this repository.**
+Control and clause numbering and titles are factual and widely published. All
+purpose statements, implementation steps, evidence examples and pitfalls are
+original, written for this project. The standard itself is copyrighted by ISO
+and must be purchased from them or a national member body.
+
+This matters practically: a public repository containing the standard's text
+would be a copyright infringement regardless of intent.
