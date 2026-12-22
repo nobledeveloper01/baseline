@@ -7,8 +7,39 @@ class ApplicationController < ActionController::API
   rescue_from TenantScoped::MissingTenantError, with: :unauthenticated
 
   before_action :authenticate!
+  before_action :enforce_licence
 
   private
+
+  # Reads always work. Writes stop when the licence does.
+  #
+  # The customer keeps their compliance record, keeps reading it and keeps
+  # exporting it; they cannot add to it until the licence is put right. A
+  # compliance tool that locked people out of their own evidence could do it
+  # during a real audit, and a billing problem should not become that.
+  #
+  # Three exceptions, all of them things a locked-out customer must still be
+  # able to do: sign in and out, change their own password, and paste in a
+  # new licence key. Without the last one the restriction would be
+  # self-sealing — unable to be fixed from inside the application it applies to.
+  ALWAYS_PERMITTED = [
+    %w[sessions create], %w[sessions destroy],
+    %w[passwords update], %w[licence update]
+  ].freeze
+
+  def enforce_licence
+    return unless Licensing.enforced?
+    return if request.get? || request.head?
+    return if ALWAYS_PERMITTED.include?([ controller_name, action_name ])
+
+    status = Licensing::Status.new
+    return unless status.restricted?
+
+    # 402 rather than 403: this is not a permission the person lacks, and
+    # telling them apart matters when the fix is "renew", not "ask an admin".
+    render json: { error: "licence_restricted", message: status.reason },
+      status: :payment_required
+  end
 
   def authenticate!
     token = request.authorization.to_s[/\ABearer (.+)\z/, 1]

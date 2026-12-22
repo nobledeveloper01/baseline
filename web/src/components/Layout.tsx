@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { LicenceBanner } from "./LicenceBanner";
 import { useTheme } from "../theme/ThemeContext";
 
 /**
@@ -51,13 +52,26 @@ function ThemeToggle() {
 }
 
 export function Layout() {
-  const { user, signOut, readOnly } = useAuth();
+  const { user, signOut } = useAuth();
 
   // The admin area is hidden from people who cannot use it. The server
   // refuses them regardless; this stops the interface offering a dead end.
-  const nav = user?.role === "admin"
-    ? [...NAV, { group: "Administration", items: [{ to: "/admin", label: "People & access" }] }]
-    : NAV;
+  //
+  // The licence is the exception: everyone can read it, because the banner
+  // that appears when it needs attention appears for everyone, and a link
+  // from it to a page they cannot open would be worse than no link.
+  const nav = [
+    ...NAV,
+    {
+      group: "Administration",
+      items: [
+        ...(user?.role === "admin"
+          ? [{ to: "/admin", label: "People & access" }]
+          : []),
+        { to: "/licence", label: "Licence" },
+      ],
+    },
+  ];
 
   return (
     <div className="min-h-dvh app-wash">
@@ -139,7 +153,7 @@ export function Layout() {
               <div className="truncate text-sm font-medium">{user?.name}</div>
               <div className="truncate text-xs text-slate-500 dark:text-slate-400">
                 {user?.role}
-                {readOnly && " · read only"}
+                {user?.role === "auditor" && " \u00b7 read only"}
               </div>
             </NavLink>
             <ThemeToggle />
@@ -173,6 +187,8 @@ export function Layout() {
               </NavLink>
             ))}
           </div>
+
+          <LicenceBanner />
 
           {/* Capped so prose does not run to absurd line lengths, but wide
               enough that a 2560px display does not leave a visible void

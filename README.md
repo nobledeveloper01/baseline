@@ -237,6 +237,38 @@ Paging is by sequence rather than offset. The sequence is already monotonic
 per tenant, so a cursor cannot skip or repeat an entry while new ones are
 being appended underneath a reader.
 
+### Licensing
+
+Baseline is sold to run on the customer's own infrastructure, so it has to be
+able to check its own licence with no network and no vendor secret on their
+server. The key is an Ed25519-signed statement of its own terms — customer,
+seats, expiry — verified against a public key that ships with the
+application. Altering a term invalidates the signature; producing a valid one
+needs a private key that never leaves the vendor.
+
+Stated plainly because it would be dishonest not to: **this detects overuse,
+it does not prevent it.** The application is Ruby source on the customer's
+server and the verification can be deleted. Licensing makes cheating
+deliberate rather than accidental, and the daily check-in makes it visible.
+The contract is what binds; this is what tells you.
+
+An expired or exceeded licence **pauses changes** rather than locking anyone
+out. The record stays readable and exportable. This is a compliance tool: it
+could be in front of an auditor when a renewal is late, and a billing problem
+should not become the customer's emergency. Signing in, changing your own
+password, and entering a new key always work — the last of those because a
+restriction that cannot be fixed from inside the application it applies to is
+a trap rather than a control.
+
+The check-in sends a licence reference, an installation id, a version and two
+counts. There is a test asserting it carries no names, addresses or evidence,
+because that claim has to survive future changes to the code. A revocation is
+acted on only when signed by the same key that signs licences, so an outage —
+or anyone able to answer DNS on the customer's network — cannot switch off
+their compliance tool. If the check-in fails entirely, nothing changes.
+
+Selling, issuing keys, renewals and revocation: [docs/SELLING.md](docs/SELLING.md).
+
 ## What is worth looking at
 
 **Collection that fails loudly**

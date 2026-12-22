@@ -23,3 +23,8 @@
 !.env.example
 
 .DS_Store
+
+# The licence signing key. Public half (config/licence_public_key.pem) ships
+# with the application; the private half must never be in the repository.
+*licence-private*.pem
+*licence_private*.pem

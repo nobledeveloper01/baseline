@@ -328,3 +328,19 @@ export type ChainStatus =
       action: string;
       detail: string;
     };
+
+export interface LicenceStatus {
+  state: "ok" | "warning" | "restricted";
+  reason: string | null;
+  customer: string | null;
+  plan: string | null;
+  licence_id: string | null;
+  expires_at: string | null;
+  seats: number | null;
+  seats_used: number;
+  over_seats: boolean;
+  instance_id: string;
+  last_heartbeat_at: string | null;
+  last_heartbeat_status: string | null;
+  last_heartbeat_detail: string | null;
+}

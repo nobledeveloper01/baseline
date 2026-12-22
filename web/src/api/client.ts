@@ -5,6 +5,7 @@ import type {
   Dashboard,
   Evidence,
   FrameworkSummary,
+  LicenceStatus,
   ManagedUser,
   Risk,
   SessionUser,
@@ -72,6 +73,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
+
+    // A licence restriction carries its explanation in `message`; `error` is
+    // the machine-readable code. Showing the code would tell somebody their
+    // change failed without telling them it is a renewal, not a permission.
+    if (res.status === 402 && body.message) {
+      throw new ApiError(402, body.message);
+    }
+
     throw new ApiError(res.status, body.error ?? res.statusText, body.details);
   }
 
@@ -131,6 +140,14 @@ export const api = {
     );
     return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
   },
+
+  licence: () => request<LicenceStatus>("/licence"),
+
+  enterLicence: (key: string) =>
+    request<LicenceStatus>("/licence", {
+      method: "PATCH",
+      body: JSON.stringify({ licence: { key } }),
+    }),
 
   audit: (params: Record<string, string | number | undefined> = {}) => {
     const q = new URLSearchParams();

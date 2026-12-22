@@ -15,6 +15,8 @@ Rails.application.routes.draw do
       get "dashboard", to: "dashboard#show"
       get "coverage/period", to: "coverage#period"
       get "controls/leverage", to: "controls#leverage"
+      get "licence", to: "licence#show"
+      patch "licence", to: "licence#update"
       get "audit", to: "audit#index"
       get "audit/verify", to: "audit#verify"
 

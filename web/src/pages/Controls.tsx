@@ -19,7 +19,7 @@ const SHORT: Record<string, string> = {
 const shorten = (c: string) => SHORT[c] ?? c;
 
 export function Controls() {
-  const { readOnly } = useAuth();
+  const { readOnly, licenceRestricted } = useAuth();
   const qc = useQueryClient();
   const [framework, setFramework] = useState("");
   const [status, setStatus] = useState("");
@@ -103,7 +103,7 @@ export function Controls() {
         )}
       </div>
 
-      {readOnly && (
+      {readOnly && !licenceRestricted && (
         <div className="callout callout-warn">
           You are signed in as an auditor. Everything is readable and nothing
           is editable — the server enforces this, not just this page.

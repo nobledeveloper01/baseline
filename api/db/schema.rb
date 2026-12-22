@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_190321) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_192241) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -227,6 +227,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_190321) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["code", "version"], name: "index_frameworks_on_code_and_version", unique: true
+  end
+
+  create_table "installations", force: :cascade do |t|
+    t.string "instance_id", null: false
+    t.text "licence_key"
+    t.datetime "licence_entered_at"
+    t.datetime "revoked_at"
+    t.string "revocation_reason"
+    t.datetime "last_heartbeat_at"
+    t.string "last_heartbeat_status"
+    t.string "last_heartbeat_detail"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["instance_id"], name: "index_installations_on_instance_id", unique: true
   end
 
   create_table "risk_controls", force: :cascade do |t|
