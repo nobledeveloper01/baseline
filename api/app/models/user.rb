@@ -1,9 +1,13 @@
 class User < ApplicationRecord
+  # Users are tenant-owned like everything else. Without this, any query that
+  # lists users returns every tenant's people: the gap was invisible for as
+  # long as users were only ever loaded one-at-a-time by id during sign-in.
+  include TenantScoped
+
   ROLES = %w[admin contributor auditor].freeze
 
   has_secure_password
 
-  belongs_to :tenant
   has_many :owned_risks, class_name: "Risk", foreign_key: :owner_id,
     inverse_of: :owner, dependent: :nullify
 

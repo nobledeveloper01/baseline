@@ -5,8 +5,12 @@ module Api
 
       def create
         tenant = Tenant.find_by(slug: params[:tenant])
-        user = tenant && User.find_by(tenant_id: tenant.id,
-                                      email: params[:email].to_s.downcase)
+        # Sign-in runs before Current.tenant exists, so it has to reach past
+        # the fence. The tenant is still pinned explicitly in the query: this
+        # widens what the default scope allows, not what the lookup matches.
+        user = tenant && User.unscoped_across_tenants do
+          User.find_by(tenant_id: tenant.id, email: params[:email].to_s.downcase)
+        end
 
         # One message for every failure mode. Distinguishing "no such tenant"
         # from "no such user" from "wrong password" tells an attacker which

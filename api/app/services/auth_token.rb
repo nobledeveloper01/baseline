@@ -21,7 +21,9 @@ class AuthToken
 
     def user_from(token)
       payload, = JWT.decode(token, secret, true, algorithm: ALGORITHM)
-      User.find_by(id: payload["sub"])
+      # The token's subject IS the identity, and it determines which tenant
+      # the request then runs as, so this one lookup has to precede the fence.
+      User.unscoped_across_tenants { User.find_by(id: payload["sub"]) }
     rescue JWT::DecodeError, JWT::ExpiredSignature => e
       raise InvalidToken, e.message
     end
