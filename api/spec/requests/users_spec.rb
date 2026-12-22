@@ -173,4 +173,62 @@ RSpec.describe "/api/v1/users" do
       expect(contributor.reload.last_seen_at).to be > first
     end
   end
+
+  # Ada, Cy and Ira already exist above, so the tenant holds 33 people.
+  describe "paging and search" do
+    before do
+      30.times { |i| create(:user, tenant: tenant, name: format("Person %02d", i)) }
+    end
+
+    it "returns a page at a time rather than everyone" do
+      get "/api/v1/users", headers: auth_headers(admin)
+      expect(json["users"].size).to eq(25)
+      expect(json["total"]).to eq(33)
+      expect(json["pages"]).to eq(2)
+    end
+
+    it "returns the rest on the next page, with nobody repeated" do
+      get "/api/v1/users", params: { page: 1 }, headers: auth_headers(admin)
+      first = json["users"].map { |u| u["id"] }
+      get "/api/v1/users", params: { page: 2 }, headers: auth_headers(admin)
+      second = json["users"].map { |u| u["id"] }
+
+      expect(second.size).to eq(8)
+      expect(first & second).to be_empty
+      expect((first + second).uniq.size).to eq(33)
+    end
+
+    # A page number past the end would otherwise show an empty table with no
+    # obvious way back to the people who do exist.
+    it "clamps a page number past the end" do
+      get "/api/v1/users", params: { page: 99 }, headers: auth_headers(admin)
+      expect(json["page"]).to eq(2)
+      expect(json["users"]).not_to be_empty
+    end
+
+    it "counts administrators across everyone, not just the page shown" do
+      get "/api/v1/users", params: { page: 2 }, headers: auth_headers(admin)
+      expect(json["summary"]["administrators"]).to eq(1)
+      expect(json["summary"]["people"]).to eq(33)
+    end
+
+    it "searches by name" do
+      get "/api/v1/users", params: { q: "Person 07" }, headers: auth_headers(admin)
+      expect(json["users"].map { |u| u["name"] }).to eq([ "Person 07" ])
+      expect(json["total"]).to eq(1)
+    end
+
+    it "searches by email, ignoring case" do
+      target = create(:user, tenant: tenant, email: "dana@northwind.test", name: "Dana")
+      get "/api/v1/users", params: { q: "DANA@NORTH" }, headers: auth_headers(admin)
+      expect(json["users"].map { |u| u["id"] }).to eq([ target.id ])
+    end
+
+    # A search term is user input going into a LIKE pattern.
+    it "treats wildcards in a search term as literal characters" do
+      create(:user, tenant: tenant, name: "Percent % Person")
+      get "/api/v1/users", params: { q: "%" }, headers: auth_headers(admin)
+      expect(json["users"].map { |u| u["name"] }).to eq([ "Percent % Person" ])
+    end
+  end
 end

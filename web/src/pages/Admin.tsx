@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { Badge } from "../components/Badge";
 import { useAuth } from "../auth/AuthContext";
+import { Pager } from "../components/Pager";
 import type { ManagedUser, Role } from "../api/types";
 
 /**
@@ -19,7 +20,20 @@ export function Admin() {
   const [inviting, setInviting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({ queryKey: ["users"], queryFn: api.users });
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  // Debounced so a search does not fire a request per keystroke.
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => { setQuery(search); setPage(1); }, 250);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["users", page, query],
+    queryFn: () => api.users({ page, q: query }),
+    placeholderData: (previous) => previous,
+  });
 
   const update = useMutation({
     mutationFn: ({ id, ...body }: { id: number; role?: string; active?: boolean }) =>
@@ -38,7 +52,7 @@ export function Admin() {
   }
 
   const users = data?.users ?? [];
-  const admins = users.filter((u) => u.role === "admin" && u.active).length;
+  const admins = data?.summary.administrators ?? 0;
 
   return (
     <>
@@ -73,9 +87,25 @@ export function Admin() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-3 mb-5">
-        <Tile label="People" value={users.length} note="with an account" />
-        <Tile label="Active" value={users.filter((u) => u.active).length} note="can sign in today" />
+        <Tile label="People" value={data?.summary.people ?? 0} note="with an account" />
+        <Tile label="Active" value={data?.summary.active ?? 0} note="can sign in today" />
         <Tile label="Administrators" value={admins} note="can manage access" />
+      </div>
+
+      <div className="toolbar">
+        <input
+          className="field max-w-xs"
+          type="search"
+          placeholder="Search by name or email"
+          aria-label="Search people"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        {query && (
+          <button className="btn-ghost text-xs" onClick={() => setSearch("")}>
+            Clear
+          </button>
+        )}
       </div>
 
       <div className="card card-flush overflow-hidden">
@@ -94,7 +124,13 @@ export function Admin() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((u) => (
+                {users.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="state">
+                      Nobody matches that search.
+                    </td>
+                  </tr>
+                ) : users.map((u) => (
                   <Row key={u.id} user={u} roles={data?.roles ?? []}
                        pending={update.isPending} onChange={update.mutate} />
                 ))}
@@ -103,6 +139,11 @@ export function Admin() {
           </div>
         )}
       </div>
+
+      {data && (
+        <Pager page={data.page} pages={data.pages} total={data.total}
+               perPage={data.per_page} label="people" onPage={setPage} />
+      )}
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         {(data?.roles ?? []).map((r) => (

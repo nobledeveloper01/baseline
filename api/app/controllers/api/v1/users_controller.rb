@@ -5,10 +5,27 @@ module Api
     # Every change here is written to the audit log, because "who could see
     # this, and when" is itself an audit question.
     class UsersController < ApplicationController
+      PAGE = 25
+
       def index
         authorize User
+
+        scope = policy_scope(User).order(:name)
+        scope = search(scope, params[:q])
+        total = scope.count
+        pages = [ (total / PAGE.to_f).ceil, 1 ].max
+        # Clamped rather than trusted. A page number past the end would
+        # otherwise return an empty table with no way back.
+        page = params[:page].to_i.clamp(1, pages)
+
         render json: {
-          users: policy_scope(User).order(:name).map { |u| serialize(u) },
+          users: scope.offset((page - 1) * PAGE).limit(PAGE).map { |u| serialize(u) },
+          page: page, pages: pages, total: total, per_page: PAGE,
+          # Counted over everyone, not over the page. The tiles answer
+          # "how many administrators does this organisation have", and a
+          # count of the administrators who happen to be on page one is a
+          # different number that looks just as plausible.
+          summary: summary,
           roles: User::ROLES.map { |r| { value: r, description: ROLE_NOTES.fetch(r) } }
         }
       end
@@ -53,6 +70,22 @@ module Api
       def administration = Users::Administration.new(Current.user)
 
       def user_params = params.expect(user: %i[name email role password])
+
+      def summary
+        everyone = policy_scope(User)
+        active = everyone.where(deactivated_at: nil)
+        { people: everyone.count, active: active.count,
+          administrators: active.where(role: "admin").count }
+      end
+
+      # Name or email, case-insensitively. ILIKE rather than a tsvector: the
+      # haystack is one organisation\'s staff list, not a corpus.
+      def search(scope, term)
+        return scope if term.blank?
+
+        like = "%#{ActiveRecord::Base.sanitize_sql_like(term.to_s.strip)}%"
+        scope.where("name ILIKE :q OR email ILIKE :q", q: like)
+      end
 
       def serialize(user)
         {

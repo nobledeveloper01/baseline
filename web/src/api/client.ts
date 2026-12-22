@@ -7,8 +7,8 @@ import type {
   FrameworkSummary,
   ManagedUser,
   Risk,
-  RoleOption,
   SessionUser,
+  UserPage,
 } from "./types";
 
 const BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:3999";
@@ -149,7 +149,13 @@ export const api = {
       body: JSON.stringify({ password: { current, replacement } }),
     }),
 
-  users: () => request<{ users: ManagedUser[]; roles: RoleOption[] }>("/users"),
+  users: (params: { page?: number; q?: string } = {}) => {
+    const q = new URLSearchParams();
+    if (params.page && params.page > 1) q.set("page", String(params.page));
+    if (params.q) q.set("q", params.q);
+    const qs = q.toString();
+    return request<UserPage>(`/users${qs ? `?${qs}` : ""}`);
+  },
 
   inviteUser: (body: { name: string; email: string; role: string; password: string }) =>
     request<{ user: ManagedUser }>("/users", {

@@ -12,7 +12,10 @@ import type { AuditEntry, ChainStatus } from "../api/types";
 export function AuditLog() {
   const [actionName, setActionName] = useState("");
   const [actorId, setActorId] = useState("");
-  const [before, setBefore] = useState<number | undefined>(undefined);
+  // A stack of cursors, so paging back is possible without re-querying from
+  // the top. Each entry is the "before" that produced the page under it.
+  const [stack, setStack] = useState<number[]>([]);
+  const before = stack.at(-1);
   const [open, setOpen] = useState<number | null>(null);
 
   const { data, isLoading } = useQuery({
@@ -22,7 +25,7 @@ export function AuditLog() {
 
   const chain = useQuery({ queryKey: ["chain"], queryFn: api.verifyChain });
 
-  const reset = (fn: () => void) => { fn(); setBefore(undefined); setOpen(null); };
+  const reset = (fn: () => void) => { fn(); setStack([]); setOpen(null); };
 
   return (
     <>
@@ -129,18 +132,40 @@ export function AuditLog() {
         )}
       </div>
 
-      {data?.next_before != null && (
-        <div className="mt-4 flex justify-center">
-          <button className="btn-ghost" onClick={() => setBefore(data.next_before!)}>
-            Show older entries
-          </button>
-        </div>
-      )}
-      {before !== undefined && (
-        <div className="mt-2 flex justify-center">
-          <button className="btn-ghost text-xs" onClick={() => setBefore(undefined)}>
-            Back to the newest
-          </button>
+      {data && data.total > 0 && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {data.events.length > 0 && (
+              <>
+                Entries{" "}
+                <span className="tabular-nums">
+                  {data.events[data.events.length - 1].sequence.toLocaleString()}
+                </span>
+                –
+                <span className="tabular-nums">
+                  {data.events[0].sequence.toLocaleString()}
+                </span>{" "}
+                of <span className="tabular-nums">{data.total.toLocaleString()}</span>
+              </>
+            )}
+          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              className="btn-ghost text-xs"
+              disabled={stack.length === 0}
+              onClick={() => setStack((s) => s.slice(0, -1))}
+            >
+              Newer
+            </button>
+            <button
+              className="btn-ghost text-xs"
+              disabled={data.next_before == null}
+              onClick={() => setStack((s) => [...s, data.next_before!])}
+            >
+              Older
+            </button>
+          </div>
         </div>
       )}
     </>

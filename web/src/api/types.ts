@@ -288,6 +288,16 @@ export interface RoleOption {
   description: string;
 }
 
+export interface UserPage {
+  users: ManagedUser[];
+  page: number;
+  pages: number;
+  total: number;
+  per_page: number;
+  summary: { people: number; active: number; administrators: number };
+  roles: RoleOption[];
+}
+
 export interface AuditEntry {
   sequence: number;
   action: string;
