@@ -23,7 +23,15 @@ class AuthToken
       payload, = JWT.decode(token, secret, true, algorithm: ALGORITHM)
       # The token's subject IS the identity, and it determines which tenant
       # the request then runs as, so this one lookup has to precede the fence.
-      User.unscoped_across_tenants { User.find_by(id: payload["sub"]) }
+      #
+      # Deactivated users are refused here rather than at sign-in alone.
+      # Withdrawing access has to end the sessions already running, or
+      # "revoke" means nothing until the token happens to expire: the person
+      # keeps reading the compliance record for the rest of the token's life.
+      user = User.unscoped_across_tenants { User.find_by(id: payload["sub"]) }
+      return nil if user.nil? || user.deactivated_at.present?
+
+      user
     rescue JWT::DecodeError, JWT::ExpiredSignature => e
       raise InvalidToken, e.message
     end

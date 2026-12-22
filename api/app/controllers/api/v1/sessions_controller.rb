@@ -12,6 +12,14 @@ module Api
           User.find_by(tenant_id: tenant.id, email: params[:email].to_s.downcase)
         end
 
+        # A deactivated account fails sign-in like any other bad credential,
+        # and for the same reason it gets the same message: saying "this
+        # account was disabled" confirms the address belongs to a real person
+        # at a real organisation. Without this they would receive a token
+        # that every subsequent request rejects, which looks like a fault
+        # rather than a decision.
+        user = nil if user&.deactivated_at.present?
+
         # One message for every failure mode. Distinguishing "no such tenant"
         # from "no such user" from "wrong password" tells an attacker which
         # organisations exist and who works there.

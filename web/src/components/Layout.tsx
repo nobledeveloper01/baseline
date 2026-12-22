@@ -60,7 +60,10 @@ export function Layout() {
 
   return (
     <div className="min-h-dvh app-wash">
-      <div className="mx-auto flex max-w-[1600px]">
+      {/* The width cap belongs on the content, not on the shell. Capping the
+          flex container centred the whole thing on a wide display, so the
+          sidebar floated in from the left edge with background either side. */}
+      <div className="flex">
         <nav
           className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r
                      border-slate-200 bg-white/70 px-3 py-5 backdrop-blur-xl
@@ -159,7 +162,10 @@ export function Layout() {
             ))}
           </div>
 
-          <main className="px-5 py-6 sm:px-8 sm:py-8">
+          {/* Capped so prose does not run to absurd line lengths, but wide
+              enough that a 2560px display does not leave a visible void
+              between the sidebar and the content. Tables want the room. */}
+          <main className="mx-auto w-full max-w-[1800px] px-5 py-6 sm:px-8 sm:py-8">
             <Outlet />
           </main>
         </div>

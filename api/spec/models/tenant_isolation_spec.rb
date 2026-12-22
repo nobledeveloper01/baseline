@@ -79,4 +79,36 @@ RSpec.describe "Tenant isolation" do
       expect { Risk.count }.to raise_error(TenantScoped::MissingTenantError)
     end
   end
+
+  # The leak this guards against was real: User was the one tenant-owned model
+  # without the fence, so the first endpoint to list users returned every
+  # organisation's people. It stayed invisible for as long as users were only
+  # ever loaded one at a time during sign-in.
+  describe "users" do
+    let!(:northwind_user) { create(:user, tenant: northwind, name: "Theirs") }
+    let!(:kestrel_user)   { create(:user, tenant: kestrel,   name: "Ours") }
+
+    it "lists only the current tenant's people" do
+      Current.tenant = northwind
+      expect(User.pluck(:name)).to eq([ "Theirs" ])
+
+      Current.tenant = kestrel
+      expect(User.pluck(:name)).to eq([ "Ours" ])
+    ensure
+      Current.reset
+    end
+
+    it "cannot reach another tenant's user by id" do
+      Current.tenant = northwind
+      expect { User.find(kestrel_user.id) }
+        .to raise_error(ActiveRecord::RecordNotFound)
+    ensure
+      Current.reset
+    end
+
+    it "refuses to query at all with no tenant set" do
+      Current.reset
+      expect { User.count }.to raise_error(TenantScoped::MissingTenantError)
+    end
+  end
 end
