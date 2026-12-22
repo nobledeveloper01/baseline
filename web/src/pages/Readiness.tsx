@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { iso } from "../api/client";
+import { Badge } from "../components/Badge";
 import type { Gap } from "../api/types";
 
 /**
@@ -37,11 +38,10 @@ function GapRow({ gap }: { gap: Gap }) {
             marginLeft: "auto",
             fontSize: "var(--t-xs)",
             color: "var(--muted)",
-            textTransform: "uppercase",
             letterSpacing: "0.04em",
           }}
         >
-          {gap.status}
+          <Badge value={gap.status} />
         </span>
       </div>
       {gap.why && (

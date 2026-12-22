@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
 import { Badge } from "../components/Badge";
@@ -162,12 +163,40 @@ export function Dashboard() {
             evidence attached. They are the first thing an assessor will ask
             about.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {coverage.unevidenced_controls.map((ref) => (
-              <span key={ref} className="badge not_implemented mono">{ref}</span>
-            ))}
-          </div>
+          <UnevidencedList refs={coverage.unevidenced_controls} />
         </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * Forty-nine chips in a block is a wall, not a list: a reader sees volume
+ * and stops reading. The first dozen are shown, with the rest a click away,
+ * so the count still lands but the page stays legible.
+ */
+function UnevidencedList({ refs }: { refs: string[] }) {
+  const [all, setAll] = useState(false);
+  const LIMIT = 12;
+  const shown = all ? refs : refs.slice(0, LIMIT);
+  const rest = refs.length - shown.length;
+
+  return (
+    <>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {shown.map((ref) => (
+          <span key={ref} className="badge bad mono">{ref}</span>
+        ))}
+      </div>
+      {rest > 0 && (
+        <button onClick={() => setAll(true)} style={{ marginTop: 10 }}>
+          Show {rest} more
+        </button>
+      )}
+      {all && refs.length > LIMIT && (
+        <button onClick={() => setAll(false)} style={{ marginTop: 10 }}>
+          Show fewer
+        </button>
       )}
     </>
   );
