@@ -54,11 +54,11 @@ puts "Tenants"
   Current.tenant = tenant
   admin = User.find_or_initialize_by(tenant: tenant, email: "admin@#{tenant.slug}.test")
   admin.assign_attributes(name: "#{spec[:name].split.first} Admin", role: "admin",
-                          password: "password123")
+                          password: "demo-password")
   admin.save!
   auditor = User.find_or_initialize_by(tenant: tenant, email: "auditor@#{tenant.slug}.test")
   auditor.assign_attributes(name: "External Auditor", role: "auditor",
-                            password: "password123")
+                            password: "demo-password")
   auditor.save!
 
   # Adopt the whole ISO catalogue, and vary the posture per tenant so the

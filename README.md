@@ -180,13 +180,44 @@ Without Docker, with Ruby, Node and PostgreSQL already present:
 bin/setup
 ```
 
-Seeded accounts, all with the password `password123`:
+Seeded accounts, all with the password `demo-password`:
 
 | Account | What it shows |
 |---|---|
 | `admin@northwind-health.test` | Full access |
 | `auditor@northwind-health.test` | Read-only role, enforced server-side |
 | `admin@kestrel-payments.test` | A second tenant, to see the isolation |
+
+### Access is administered, not assumed
+
+Users are tenant-owned like every other record. That was not always true: for
+as long as users were only ever loaded one at a time during sign-in, the
+missing fence was invisible, and the first screen to list people returned
+every organisation's together. The regression test removes the fence to prove
+it still fails without it.
+
+Administration lives on **People & access**, and the rules there are the ones
+that stop an organisation locking itself out:
+
+| Attempt | Result |
+|---|---|
+| Deactivate your own account | Refused |
+| Change your own role | Refused |
+| Demote the only active administrator | Refused — a deactivated admin is not cover |
+| Read the user list as a contributor or auditor | `403` |
+
+Withdrawing access ends the sessions already running. Without that, *Revoke*
+only means "this person stops being able to sign in again", and they keep
+reading the record until their token happens to expire. The same applies to a
+password change: it signs out every other device, by comparing the time the
+token was issued against the time the password changed, so no session store
+is needed. Changing it requires the current password even though the request
+is already authenticated — otherwise an unlocked screen is enough to take the
+account.
+
+A deactivated account fails sign-in with the same message as a wrong
+password. Saying "this account was disabled" confirms the address belongs to
+a real person at a real organisation.
 
 ## What is worth looking at
 

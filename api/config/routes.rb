@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       resources :risks, only: %i[index show create update]
       resources :control_adoptions, only: %i[index update]
       resources :evidences, only: %i[index create destroy]
+      patch "password", to: "passwords#update"
       resources :users, only: %i[index create update]
       resources :frameworks, only: :index
       resources :connectors, only: :index do

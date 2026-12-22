@@ -5,7 +5,7 @@ export function Login() {
   const { signIn } = useAuth();
   const [tenant, setTenant] = useState("northwind-health");
   const [email, setEmail] = useState("admin@northwind-health.test");
-  const [password, setPassword] = useState("password123");
+  const [password, setPassword] = useState("demo-password");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -56,7 +56,7 @@ export function Login() {
           {error && <p className="error">{error}</p>}
 
           <p className="hint">
-            Seeded accounts, password <code>password123</code>:<br />
+            Seeded accounts, password <code>demo-password</code>:<br />
             <code>admin@northwind-health.test</code> — full access<br />
             <code>auditor@northwind-health.test</code> — read only<br />
             <code>admin@kestrel-payments.test</code> — a second tenant

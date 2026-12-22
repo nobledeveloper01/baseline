@@ -123,13 +123,24 @@ export function Layout() {
           </div>
 
           <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 dark:border-white/10">
-            <div className="px-2">
+            {/* The person's own name is the way into their own account,
+                which is where people look for it. */}
+            <NavLink
+              to="/account"
+              className={({ isActive }) =>
+                `block rounded-lg px-2 py-1.5 transition-colors ${
+                  isActive
+                    ? "bg-brand-50 dark:bg-brand-500/15"
+                    : "hover:bg-slate-100 dark:hover:bg-white/5"
+                }`
+              }
+            >
               <div className="truncate text-sm font-medium">{user?.name}</div>
               <div className="truncate text-xs text-slate-500 dark:text-slate-400">
                 {user?.role}
                 {readOnly && " · read only"}
               </div>
-            </div>
+            </NavLink>
             <ThemeToggle />
             <button onClick={signOut} className="btn-ghost w-full text-xs">
               Sign out

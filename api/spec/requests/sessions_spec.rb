@@ -5,7 +5,7 @@ RSpec.describe "POST /api/v1/sessions" do
   let!(:user) do
     Current.tenant = tenant
     create(:user, tenant: tenant, email: "admin@northwind.test",
-                  password: "password123")
+                  password: "demo-password")
   end
 
   before { Current.reset }
@@ -14,7 +14,7 @@ RSpec.describe "POST /api/v1/sessions" do
 
   it "returns a usable token for correct credentials" do
     login(tenant: tenant.slug, email: "admin@northwind.test",
-          password: "password123")
+          password: "demo-password")
 
     expect(response).to have_http_status(:ok)
     expect(AuthToken.user_from(json["token"])).to eq(user)
@@ -24,7 +24,7 @@ RSpec.describe "POST /api/v1/sessions" do
 
   it "accepts an email in any case" do
     login(tenant: tenant.slug, email: "ADMIN@Northwind.TEST",
-          password: "password123")
+          password: "demo-password")
 
     expect(response).to have_http_status(:ok)
   end
@@ -42,14 +42,14 @@ RSpec.describe "POST /api/v1/sessions" do
 
     it "gives the same answer for an unknown user in a real tenant" do
       login(tenant: tenant.slug, email: "nobody@northwind.test",
-            password: "password123")
+            password: "demo-password")
 
       expect([ response.status, json ]).to eq([ expected[:status], expected[:body] ])
     end
 
     it "gives the same answer for an unknown tenant" do
       login(tenant: "does-not-exist", email: user.email,
-            password: "password123")
+            password: "demo-password")
 
       expect([ response.status, json ]).to eq([ expected[:status], expected[:body] ])
     end
@@ -58,11 +58,11 @@ RSpec.describe "POST /api/v1/sessions" do
       other = create(:tenant)
       Current.tenant = other
       create(:user, tenant: other, email: "elsewhere@other.test",
-                    password: "password123")
+                    password: "demo-password")
       Current.reset
 
       login(tenant: tenant.slug, email: "elsewhere@other.test",
-            password: "password123")
+            password: "demo-password")
 
       expect([ response.status, json ]).to eq([ expected[:status], expected[:body] ])
     end

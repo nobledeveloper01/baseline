@@ -8,7 +8,7 @@ FactoryBot.define do
     tenant
     sequence(:email) { |n| "user#{n}@example.test" }
     name { "Test User" }
-    password { "password123" }
+    password { "demo-password" }
     role { "contributor" }
 
     trait(:admin)   { role { "admin" } }

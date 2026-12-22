@@ -130,6 +130,12 @@ export const api = {
     return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
   },
 
+  changePassword: (current: string, replacement: string) =>
+    request<{ token: string }>("/password", {
+      method: "PATCH",
+      body: JSON.stringify({ password: { current, replacement } }),
+    }),
+
   users: () => request<{ users: ManagedUser[]; roles: RoleOption[] }>("/users"),
 
   inviteUser: (body: { name: string; email: string; role: string; password: string }) =>

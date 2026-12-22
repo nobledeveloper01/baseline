@@ -8,6 +8,14 @@ class User < ApplicationRecord
 
   has_secure_password
 
+  # has_secure_password caps length at 72 bytes but sets no minimum, so
+  # without this a one-character password is valid. Twelve rather than eight:
+  # this guards a compliance record, and length beats complexity rules.
+  MINIMUM_PASSWORD_LENGTH = 12
+
+  validates :password, length: { minimum: MINIMUM_PASSWORD_LENGTH },
+    if: -> { password.present? }
+
   has_many :owned_risks, class_name: "Risk", foreign_key: :owner_id,
     inverse_of: :owner, dependent: :nullify
 

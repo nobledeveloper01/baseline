@@ -8,7 +8,7 @@ RSpec.describe Users::Administration do
   def make(name, email, role)
     User.unscoped_across_tenants do
       User.create!(tenant: tenant, name: name, email: email,
-                   password: "password123", role: role)
+                   password: "demo-password", role: role)
     end
   end
   let(:admin) { make("Ada", "ada@acme.test", "admin") }

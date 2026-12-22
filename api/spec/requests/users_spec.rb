@@ -89,7 +89,7 @@ RSpec.describe "/api/v1/users" do
             params: { user: { active: false } }, headers: auth_headers(admin)
 
       post "/api/v1/sessions", params: {
-        tenant: tenant.slug, email: contributor.email, password: "password123"
+        tenant: tenant.slug, email: contributor.email, password: "demo-password"
       }
       expect(response).to have_http_status(:unauthorized)
       # The same wording as a wrong password: a different one would confirm
@@ -129,7 +129,7 @@ RSpec.describe "/api/v1/users" do
     it "creates a user in the caller's tenant" do
       post "/api/v1/users",
            params: { user: { name: "New", email: "new@acme.test",
-                             role: "contributor", password: "password1234" } },
+                             role: "contributor", password: "demo-password-1234" } },
            headers: auth_headers(admin)
 
       expect(response).to have_http_status(:created)
@@ -140,7 +140,7 @@ RSpec.describe "/api/v1/users" do
     it "refuses a contributor" do
       post "/api/v1/users",
            params: { user: { name: "New", email: "new2@acme.test",
-                             role: "admin", password: "password1234" } },
+                             role: "admin", password: "demo-password-1234" } },
            headers: auth_headers(contributor)
       expect(response).to have_http_status(:forbidden)
     end
