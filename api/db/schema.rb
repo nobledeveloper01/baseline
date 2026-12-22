@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_122055) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,7 +46,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["owner_id"], name: "index_clause_adoptions_on_owner_id"
     t.index ["tenant_id", "clause_id"], name: "index_clause_adoptions_on_tenant_id_and_clause_id", unique: true
     t.index ["tenant_id"], name: "index_clause_adoptions_on_tenant_id"
-    t.check_constraint "status::text = ANY (ARRAY['not_started'::character varying, 'in_progress'::character varying, 'established'::character varying, 'verified'::character varying]::text[])", name: "clause_adoptions_status_valid"
+    t.check_constraint "status::text = ANY (ARRAY['not_started'::character varying::text, 'in_progress'::character varying::text, 'established'::character varying::text, 'verified'::character varying::text])", name: "clause_adoptions_status_valid"
   end
 
   create_table "clause_control_links", force: :cascade do |t|
@@ -59,7 +59,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["clause_id", "control_id"], name: "index_clause_control_links_on_clause_id_and_control_id", unique: true
     t.index ["clause_id"], name: "index_clause_control_links_on_clause_id"
     t.index ["control_id"], name: "index_clause_control_links_on_control_id"
-    t.check_constraint "relation::text = ANY (ARRAY['satisfies'::character varying, 'supports'::character varying, 'evidences'::character varying]::text[])", name: "clause_control_links_relation_valid"
+    t.check_constraint "relation::text = ANY (ARRAY['satisfies'::character varying::text, 'supports'::character varying::text, 'evidences'::character varying::text])", name: "clause_control_links_relation_valid"
   end
 
   create_table "clauses", force: :cascade do |t|
@@ -91,7 +91,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["connector_id", "started_at"], name: "index_collection_runs_on_connector_id_and_started_at"
     t.index ["connector_id"], name: "index_collection_runs_on_connector_id"
     t.index ["tenant_id"], name: "index_collection_runs_on_tenant_id"
-    t.check_constraint "status::text = ANY (ARRAY['running'::character varying, 'succeeded'::character varying, 'failed'::character varying, 'unconfigured'::character varying]::text[])", name: "collection_runs_status_valid"
+    t.check_constraint "status::text = ANY (ARRAY['running'::character varying::text, 'succeeded'::character varying::text, 'failed'::character varying::text, 'unconfigured'::character varying::text])", name: "collection_runs_status_valid"
   end
 
   create_table "connectors", force: :cascade do |t|
@@ -109,7 +109,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["tenant_id", "name"], name: "index_connectors_on_tenant_id_and_name", unique: true
     t.index ["tenant_id"], name: "index_connectors_on_tenant_id"
     t.check_constraint "expected_interval_hours >= 1 AND expected_interval_hours <= 8760", name: "connectors_interval_range"
-    t.check_constraint "kind::text = ANY (ARRAY['github_branch_protection'::character varying, 'github_org_security'::character varying, 'manual_upload'::character varying]::text[])", name: "connectors_kind_valid"
+    t.check_constraint "kind::text = ANY (ARRAY['github_branch_protection'::character varying::text, 'github_org_security'::character varying::text, 'manual_upload'::character varying::text])", name: "connectors_kind_valid"
   end
 
   create_table "control_adoptions", force: :cascade do |t|
@@ -130,7 +130,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["tenant_id", "status"], name: "index_control_adoptions_on_tenant_id_and_status"
     t.index ["tenant_id"], name: "index_control_adoptions_on_tenant_id"
     t.check_constraint "applicable OR justification IS NOT NULL AND length(TRIM(BOTH FROM justification)) > 0", name: "excluded_controls_need_justification"
-    t.check_constraint "status::text = ANY (ARRAY['not_implemented'::character varying, 'partial'::character varying, 'implemented'::character varying, 'not_applicable'::character varying]::text[])", name: "control_adoptions_status_valid"
+    t.check_constraint "status::text = ANY (ARRAY['not_implemented'::character varying::text, 'partial'::character varying::text, 'implemented'::character varying::text, 'not_applicable'::character varying::text])", name: "control_adoptions_status_valid"
   end
 
   create_table "control_mappings", force: :cascade do |t|
@@ -143,7 +143,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["source_control_id", "target_control_id"], name: "idx_control_mappings_pair", unique: true
     t.index ["source_control_id"], name: "index_control_mappings_on_source_control_id"
     t.index ["target_control_id"], name: "index_control_mappings_on_target_control_id"
-    t.check_constraint "relation::text = ANY (ARRAY['equivalent'::character varying, 'partial'::character varying, 'superset'::character varying, 'subset'::character varying]::text[])", name: "control_mappings_relation_valid"
+    t.check_constraint "relation::text = ANY (ARRAY['equivalent'::character varying::text, 'partial'::character varying::text, 'superset'::character varying::text, 'subset'::character varying::text])", name: "control_mappings_relation_valid"
     t.check_constraint "source_control_id <> target_control_id", name: "control_mappings_not_self"
   end
 
@@ -211,11 +211,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["tenant_id", "control_adoption_id"], name: "index_evidences_on_tenant_id_and_control_adoption_id"
     t.index ["tenant_id"], name: "index_evidences_on_tenant_id"
     t.check_constraint "expires_on IS NULL OR expires_on >= collected_on", name: "evidences_expiry_after_collection"
-    t.check_constraint "kind::text = ANY (ARRAY['document'::character varying, 'screenshot'::character varying, 'log_export'::character varying, 'attestation'::character varying, 'scan_report'::character varying, 'approved_policy'::character varying, 'procedure_document'::character varying, 'register_extract'::character varying, 'configuration_export'::character varying, 'log_sample'::character varying, 'access_review_record'::character varying, 'training_record'::character varying, 'test_result'::character varying, 'third_party_report'::character varying, 'signed_agreement'::character varying, 'disposal_certificate'::character varying, 'meeting_minutes'::character varying, 'ticket_export'::character varying]::text[])", name: "evidences_kind_valid"
+    t.check_constraint "kind::text = ANY (ARRAY['document'::character varying::text, 'screenshot'::character varying::text, 'log_export'::character varying::text, 'attestation'::character varying::text, 'scan_report'::character varying::text, 'approved_policy'::character varying::text, 'procedure_document'::character varying::text, 'register_extract'::character varying::text, 'configuration_export'::character varying::text, 'log_sample'::character varying::text, 'access_review_record'::character varying::text, 'training_record'::character varying::text, 'test_result'::character varying::text, 'third_party_report'::character varying::text, 'signed_agreement'::character varying::text, 'disposal_certificate'::character varying::text, 'meeting_minutes'::character varying::text, 'ticket_export'::character varying::text])", name: "evidences_kind_valid"
     t.check_constraint "period_start IS NULL OR period_end IS NULL OR period_start <= period_end", name: "evidences_period_ordered"
     t.check_constraint "sample_size IS NULL OR population_size IS NULL OR sample_size <= population_size", name: "evidences_sample_within_population"
     t.check_constraint "source::text = 'manual'::text OR connector_id IS NOT NULL", name: "evidences_automated_has_connector"
-    t.check_constraint "source::text = ANY (ARRAY['manual'::character varying, 'automated'::character varying]::text[])", name: "evidences_source_valid"
+    t.check_constraint "source::text = ANY (ARRAY['manual'::character varying::text, 'automated'::character varying::text])", name: "evidences_source_valid"
   end
 
   create_table "frameworks", force: :cascade do |t|
@@ -238,7 +238,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.index ["control_adoption_id"], name: "index_risk_controls_on_control_adoption_id"
     t.index ["risk_id", "control_adoption_id"], name: "index_risk_controls_on_risk_id_and_control_adoption_id", unique: true
     t.index ["risk_id"], name: "index_risk_controls_on_risk_id"
-    t.check_constraint "contribution::text = ANY (ARRAY['mitigating'::character varying, 'detective'::character varying, 'compensating'::character varying]::text[])", name: "risk_controls_contribution_valid"
+    t.check_constraint "contribution::text = ANY (ARRAY['mitigating'::character varying::text, 'detective'::character varying::text, 'compensating'::character varying::text])", name: "risk_controls_contribution_valid"
   end
 
   create_table "risks", force: :cascade do |t|
@@ -268,8 +268,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.check_constraint "inherent_likelihood >= 1 AND inherent_likelihood <= 5", name: "risks_inherent_likelihood_range"
     t.check_constraint "residual_impact IS NULL OR residual_impact >= 1 AND residual_impact <= 5", name: "risks_residual_impact_range"
     t.check_constraint "residual_likelihood IS NULL OR residual_likelihood >= 1 AND residual_likelihood <= 5", name: "risks_residual_likelihood_range"
-    t.check_constraint "status::text = ANY (ARRAY['open'::character varying, 'treated'::character varying, 'accepted'::character varying, 'closed'::character varying]::text[])", name: "risks_status_valid"
-    t.check_constraint "treatment::text = ANY (ARRAY['accept'::character varying, 'mitigate'::character varying, 'transfer'::character varying, 'avoid'::character varying]::text[])", name: "risks_treatment_valid"
+    t.check_constraint "status::text = ANY (ARRAY['open'::character varying::text, 'treated'::character varying::text, 'accepted'::character varying::text, 'closed'::character varying::text])", name: "risks_status_valid"
+    t.check_constraint "treatment::text = ANY (ARRAY['accept'::character varying::text, 'mitigate'::character varying::text, 'transfer'::character varying::text, 'avoid'::character varying::text])", name: "risks_treatment_valid"
   end
 
   create_table "tenants", force: :cascade do |t|
@@ -292,9 +292,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_114128) do
     t.datetime "last_seen_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deactivated_at"
+    t.index ["tenant_id", "deactivated_at"], name: "index_users_on_tenant_id_and_deactivated_at"
     t.index ["tenant_id", "email"], name: "index_users_on_tenant_id_and_email", unique: true
     t.index ["tenant_id"], name: "index_users_on_tenant_id"
-    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying, 'contributor'::character varying, 'auditor'::character varying]::text[])", name: "users_role_valid"
+    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying::text, 'contributor'::character varying::text, 'auditor'::character varying::text])", name: "users_role_valid"
   end
 
   add_foreign_key "audit_events", "tenants"
