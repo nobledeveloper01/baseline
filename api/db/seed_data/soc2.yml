@@ -3,24 +3,81 @@ name: SOC 2 Trust Services Criteria
 version: "2017 (rev. 2022)"
 authority: AICPA
 description: >
-  The common criteria (CC series) that every SOC 2 engagement covers,
-  regardless of which additional trust services categories are in scope.
+  The full Trust Services Criteria. Every SOC 2 engagement covers the common
+  criteria (CC series); the remaining categories are included only when the
+  service organisation commits to them in its system description.
 controls:
-  - { code: CC1.1, category: Control Environment,            title: "Demonstrates commitment to integrity and ethical values" }
-  - { code: CC1.3, category: Control Environment,            title: "Establishes structure, authority and responsibility" }
-  - { code: CC2.1, category: Communication and Information,  title: "Obtains or generates relevant, quality information" }
-  - { code: CC3.2, category: Risk Assessment,                title: "Identifies and analyses risk to the achievement of objectives" }
-  - { code: CC3.4, category: Risk Assessment,                title: "Identifies and assesses changes that could affect internal control" }
-  - { code: CC4.1, category: Monitoring Activities,          title: "Selects, develops and performs ongoing evaluations" }
-  - { code: CC6.1, category: Logical and Physical Access,    title: "Restricts logical access to information assets" }
-  - { code: CC6.2, category: Logical and Physical Access,    title: "Registers and authorises new internal and external users" }
-  - { code: CC6.3, category: Logical and Physical Access,    title: "Removes access when no longer required" }
-  - { code: CC6.6, category: Logical and Physical Access,    title: "Implements boundary protection measures" }
-  - { code: CC6.7, category: Logical and Physical Access,    title: "Restricts the transmission and movement of information" }
-  - { code: CC6.8, category: Logical and Physical Access,    title: "Prevents or detects unauthorised or malicious software" }
-  - { code: CC7.1, category: System Operations,              title: "Detects and monitors configuration changes and vulnerabilities" }
-  - { code: CC7.2, category: System Operations,              title: "Monitors system components for anomalies" }
-  - { code: CC7.3, category: System Operations,              title: "Evaluates security events and responds to incidents" }
-  - { code: CC7.5, category: System Operations,              title: "Recovers from identified security incidents" }
-  - { code: CC8.1, category: Change Management,              title: "Authorises, designs, tests and approves changes" }
-  - { code: CC9.1, category: Risk Mitigation,                title: "Identifies and mitigates risks from business disruptions" }
+  # Control Environment
+  - { code: CC1.1, category: Control Environment, title: "Demonstrates commitment to integrity and ethical values" }
+  - { code: CC1.2, category: Control Environment, title: "Board exercises oversight independent of management" }
+  - { code: CC1.3, category: Control Environment, title: "Establishes structure, authority and responsibility" }
+  - { code: CC1.4, category: Control Environment, title: "Demonstrates commitment to attract, develop and retain competent individuals" }
+  - { code: CC1.5, category: Control Environment, title: "Holds individuals accountable for their internal control responsibilities" }
+  # Communication and Information
+  - { code: CC2.1, category: Communication and Information, title: "Obtains or generates relevant, quality information" }
+  - { code: CC2.2, category: Communication and Information, title: "Communicates internal control information internally" }
+  - { code: CC2.3, category: Communication and Information, title: "Communicates with external parties about matters affecting internal control" }
+  # Risk Assessment
+  - { code: CC3.1, category: Risk Assessment, title: "Specifies objectives with sufficient clarity to identify risk" }
+  - { code: CC3.2, category: Risk Assessment, title: "Identifies and analyses risk to the achievement of objectives" }
+  - { code: CC3.3, category: Risk Assessment, title: "Considers the potential for fraud in assessing risk" }
+  - { code: CC3.4, category: Risk Assessment, title: "Identifies and assesses changes that could affect internal control" }
+  # Monitoring Activities
+  - { code: CC4.1, category: Monitoring Activities, title: "Selects, develops and performs ongoing evaluations" }
+  - { code: CC4.2, category: Monitoring Activities, title: "Evaluates and communicates deficiencies to those responsible for corrective action" }
+  # Control Activities
+  - { code: CC5.1, category: Control Activities, title: "Selects and develops control activities that mitigate risk" }
+  - { code: CC5.2, category: Control Activities, title: "Selects and develops general control activities over technology" }
+  - { code: CC5.3, category: Control Activities, title: "Deploys control activities through policies and procedures" }
+  # Logical and Physical Access Controls
+  - { code: CC6.1, category: Logical and Physical Access, title: "Restricts logical access to information assets" }
+  - { code: CC6.2, category: Logical and Physical Access, title: "Registers and authorises new internal and external users" }
+  - { code: CC6.3, category: Logical and Physical Access, title: "Removes access when no longer required" }
+  - { code: CC6.4, category: Logical and Physical Access, title: "Restricts physical access to facilities and protected information assets" }
+  - { code: CC6.5, category: Logical and Physical Access, title: "Renders data unreadable when physical assets are disposed of" }
+  - { code: CC6.6, category: Logical and Physical Access, title: "Implements boundary protection measures" }
+  - { code: CC6.7, category: Logical and Physical Access, title: "Restricts the transmission and movement of information" }
+  - { code: CC6.8, category: Logical and Physical Access, title: "Prevents or detects unauthorised or malicious software" }
+  # System Operations
+  - { code: CC7.1, category: System Operations, title: "Detects and monitors configuration changes and vulnerabilities" }
+  - { code: CC7.2, category: System Operations, title: "Monitors system components for anomalies" }
+  - { code: CC7.3, category: System Operations, title: "Evaluates security events and responds to incidents" }
+  - { code: CC7.4, category: System Operations, title: "Responds to identified security incidents through a defined programme" }
+  - { code: CC7.5, category: System Operations, title: "Recovers from identified security incidents" }
+  # Change Management
+  - { code: CC8.1, category: Change Management, title: "Authorises, designs, tests and approves changes" }
+  # Risk Mitigation
+  - { code: CC9.1, category: Risk Mitigation, title: "Identifies and mitigates risks from business disruptions" }
+  - { code: CC9.2, category: Risk Mitigation, title: "Assesses and manages risks associated with vendors and business partners" }
+  # Availability
+  - { code: A1.1, category: Availability, title: "Maintains and monitors capacity to meet processing demand" }
+  - { code: A1.2, category: Availability, title: "Maintains environmental protections, backup and recovery infrastructure" }
+  - { code: A1.3, category: Availability, title: "Tests the recovery plan" }
+  # Confidentiality
+  - { code: C1.1, category: Confidentiality, title: "Identifies and maintains confidential information" }
+  - { code: C1.2, category: Confidentiality, title: "Disposes of confidential information when no longer required" }
+  # Processing Integrity
+  - { code: PI1.1, category: Processing Integrity, title: "Communicates information about processing and its outputs" }
+  - { code: PI1.2, category: Processing Integrity, title: "Inputs are complete, accurate and authorised" }
+  - { code: PI1.3, category: Processing Integrity, title: "Processing is complete, accurate, timely and authorised" }
+  - { code: PI1.4, category: Processing Integrity, title: "Outputs are complete, accurate and delivered to the intended parties" }
+  - { code: PI1.5, category: Processing Integrity, title: "Stored inputs and outputs are retained completely and accurately" }
+  # Privacy
+  - { code: P1.1, category: Privacy, title: "Notice is provided about the collection and use of personal information" }
+  - { code: P2.1, category: Privacy, title: "Choice and consent are obtained for collection, use and disclosure" }
+  - { code: P3.1, category: Privacy, title: "Personal information is collected consistently with the notice" }
+  - { code: P3.2, category: Privacy, title: "Explicit consent is obtained for sensitive personal information" }
+  - { code: P4.1, category: Privacy, title: "Personal information is used only for the purposes identified" }
+  - { code: P4.2, category: Privacy, title: "Personal information is retained no longer than necessary" }
+  - { code: P4.3, category: Privacy, title: "Personal information is disposed of securely" }
+  - { code: P5.1, category: Privacy, title: "Data subjects are granted access to their personal information" }
+  - { code: P5.2, category: Privacy, title: "Corrections to personal information are made and communicated" }
+  - { code: P6.1, category: Privacy, title: "Personal information is disclosed only with consent" }
+  - { code: P6.2, category: Privacy, title: "Authorised disclosures of personal information are recorded" }
+  - { code: P6.3, category: Privacy, title: "Unauthorised disclosures of personal information are recorded" }
+  - { code: P6.4, category: Privacy, title: "Third parties handle personal information in line with commitments" }
+  - { code: P6.5, category: Privacy, title: "Third-party breaches of personal information are recorded and addressed" }
+  - { code: P6.6, category: Privacy, title: "Data subjects are notified of breaches and incidents" }
+  - { code: P6.7, category: Privacy, title: "An accounting of personal information held is provided on request" }
+  - { code: P7.1, category: Privacy, title: "Personal information is accurate and complete for its purposes" }
+  - { code: P8.1, category: Privacy, title: "Complaints about privacy are received, addressed and resolved" }
