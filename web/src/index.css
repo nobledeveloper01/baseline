@@ -1,359 +1,432 @@
-/* Baseline design system.
- *
- * Compact by default: the type scale starts small and density is tight,
- * because this is a tool for people who look at it all day. Interactive
- * targets stay at 44px regardless — readable text and a comfortable tap
- * area are separate problems and must not be traded against each other.
- *
- * Depth comes from a one-pixel inset highlight plus a soft shadow rather
- * than from heavy drop shadows. On a dark interface a top highlight reads
- * as a lit edge, which is what makes a surface look raised; a large blurred
- * shadow just makes it look smudged.
- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+/* Dark mode is a class on <html>, not a media query, because the user picks
+   it explicitly and the choice is remembered. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  /* Base. Near-black with a blue cast rather than neutral grey: it keeps the
-     blue accent from reading as a foreign colour dropped onto the page. */
-  --bg:         #0a0c10;
-  --surface:    #11141b;
-  --surface-2:  #171b24;
-  --surface-3:  #1e2330;
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Borders are stated as translucent white so they sit correctly on any
-     surface in the stack instead of needing one value per layer. */
-  --border:       rgba(255, 255, 255, 0.07);
-  --border-strong:rgba(255, 255, 255, 0.13);
-  --edge:         rgba(255, 255, 255, 0.045);
+  /* One accent ramp. Indigo reads as considered rather than corporate-blue,
+     and holds up against both the paper background and the slate one. */
+  --color-brand-50:  #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
 
-  --text:       #eceef2;
-  --text-dim:   #99a3b4;
-  --text-faint: #6a7384;
+  --radius-card: 14px;
 
-  --accent:     #5b8def;
-  --accent-dim: #3f6fd1;
-  --accent-bg:  color-mix(in srgb, var(--accent) 14%, var(--surface));
-
-  --ok:   #46c76a;
-  --warn: #e0a03d;
-  --bad:  #ef5f55;
-  --crit: #c4413f;
-
-  --ok-bg:     color-mix(in srgb, var(--ok) 13%, var(--surface));
-  --danger:    var(--bad);
-  --danger-bg: color-mix(in srgb, var(--bad) 13%, var(--surface));
-  --warn-bg:   color-mix(in srgb, var(--warn) 13%, var(--surface));
-  --muted:     var(--text-dim);
-
-  /* Radii. Larger than the old 6px throughout: tight corners on a dense
-     dark interface read as cramped rather than precise. */
-  --r-sm: 6px;
-  --r:    9px;
-  --r-lg: 13px;
-  --touch: 44px;
-
-  --t-xs: 11px;
-  --t-sm: 12px;
-  --t-md: 13px;
-  --t-lg: 16px;
-  --t-xl: 23px;
-  --t-num: 30px;
-
-  /* One elevation scale. Every raised surface picks from these three. */
-  --e-1: inset 0 1px 0 var(--edge), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --e-2: inset 0 1px 0 var(--edge), 0 4px 14px -4px rgba(0, 0, 0, 0.55);
-  --e-3: inset 0 1px 0 var(--edge), 0 16px 40px -12px rgba(0, 0, 0, 0.7);
-
-  /* One motion rhythm, so nothing feels out of step with anything else. */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --fast: 140ms var(--ease);
-  --med:  200ms var(--ease);
-
-  font-family: "Fira Sans", ui-sans-serif, -apple-system, system-ui, sans-serif;
-  font-size: var(--t-md);
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* Numbers in a table must not jitter between values. */
-  font-variant-numeric: tabular-nums;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100dvh;
-  /* A single very soft wash behind everything, so the page has a light
-     source instead of being uniformly flat. */
-  background:
-    radial-gradient(1100px 580px at 16% -8%, rgba(91, 141, 239, 0.07), transparent 65%),
-    var(--bg);
-}
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
-
-h1 { font-size: var(--t-xl); margin: 0 0 3px; font-weight: 600; letter-spacing: -0.02em; }
-h2 { font-size: var(--t-lg); margin: 0 0 8px; font-weight: 600; letter-spacing: -0.01em; }
-h3 { margin: 0 0 6px; font-weight: 600; color: var(--text-dim);
-     text-transform: uppercase; letter-spacing: 0.07em; font-size: var(--t-xs); }
-p  { margin: 0 0 8px; color: var(--text-dim); line-height: 1.6; }
-
-.mono { font-family: "Fira Code", ui-monospace, SFMono-Regular, monospace;
-        font-size: 0.94em; letter-spacing: -0.01em; }
-.num  { font-variant-numeric: tabular-nums; }
-.muted { color: var(--text-dim); }
-
-/* ---------- Shell ---------- */
-
-.shell { display: grid; grid-template-columns: 216px 1fr; min-height: 100dvh; }
-
-.sidebar {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 140%);
-  border-right: 1px solid var(--border);
-  padding: 18px 12px 14px;
-  display: flex; flex-direction: column;
-  position: sticky; top: 0; height: 100dvh;
-}
-
-.brand {
-  font-size: var(--t-lg); font-weight: 650; padding: 0 10px 18px;
-  letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px;
-}
-.brand span {
-  background: linear-gradient(92deg, var(--accent), #8fb4ff);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.brand-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 10px 1px rgba(91, 141, 239, 0.65);
-  flex: none;
-}
-
-.navgroup {
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--text-faint); padding: 14px 10px 5px; font-weight: 600;
-}
-
-.navlink {
-  display: flex; align-items: center; gap: 9px;
-  min-height: 36px; padding: 0 10px; margin-bottom: 1px;
-  border-radius: var(--r-sm); color: var(--text-dim);
-  font-size: var(--t-sm); font-weight: 450;
-  transition: background var(--fast), color var(--fast);
-  position: relative;
-}
-.navlink:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
-.navlink.active { background: var(--surface-3); color: var(--text); font-weight: 550; }
-/* The active marker is a bar rather than a colour change alone, so the
-   current location survives a colour-vision difference. */
-.navlink.active::before {
-  content: ""; position: absolute; left: -12px; top: 50%;
-  transform: translateY(-50%);
-  width: 3px; height: 17px; border-radius: 0 3px 3px 0;
-  background: var(--accent);
-}
-.navlink .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; flex: none; }
-.navlink.active .dot { background: var(--accent); opacity: 1; }
-
-.sidefoot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); }
-
-.main { padding: 26px 30px 56px; max-width: 1320px; }
-
-/* ---------- Page furniture ---------- */
-
-.pagehead {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 18px; margin-bottom: 20px;
-  padding-bottom: 16px; border-bottom: 1px solid var(--border);
-}
-.pagehead p { margin: 0; font-size: var(--t-sm); }
-
-.grid { display: grid; gap: 12px; }
-.grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); }
-.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 15px 16px; box-shadow: var(--e-1);
-}
-
-.stat .n { font-size: var(--t-num); font-weight: 600; line-height: 1.05;
-           letter-spacing: -0.03em; }
-.stat .sub { font-size: var(--t-xs); color: var(--text-faint); margin-top: 3px; }
-
-/* ---------- Coverage strip ---------- */
-
-.coverage {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-  background: var(--border); border: 1px solid var(--border);
-  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--e-2);
-}
-.coverage > div { background: var(--surface); padding: 17px 18px; }
-.coverage .gap { grid-column: 1 / -1; background: var(--surface-2); padding: 13px 18px; }
-
-/* A hairline under each figure showing the same proportion, so the three
-   numbers can be compared at a glance rather than read one at a time. The
-   fill is tinted by how good the number is, but the number itself is always
-   present: the colour is a second channel, never the only one. */
-.bar, .meter {
-  height: 3px; border-radius: 3px; background: var(--surface-3);
-  margin-top: 11px; overflow: hidden;
-}
-.bar > i, .meter > i {
-  display: block; height: 100%; border-radius: 3px;
-  background: var(--accent); transition: width var(--med);
-}
-.bar.ok > i   { background: var(--ok); }
-.bar.warn > i { background: var(--warn); }
-.bar.bad > i  { background: var(--bad); }
-
-/* ---------- Toolbar and segmented control ---------- */
-
-.toolbar {
-  display: flex; gap: 9px; align-items: center; flex-wrap: wrap;
-  margin-bottom: 13px;
-}
-
-select, input[type="text"], input[type="search"], input[type="date"] {
-  min-height: 34px; padding: 0 11px;
-  background: var(--surface-2); color: var(--text);
-  border: 1px solid var(--border); border-radius: var(--r-sm);
-  font: inherit; font-size: var(--t-sm);
-  transition: border-color var(--fast), background var(--fast);
-}
-select:hover, input:hover { border-color: var(--border-strong); }
-
-button {
-  min-height: 34px; padding: 0 13px;
-  background: var(--surface-2); color: var(--text);
-  border: 1px solid var(--border); border-radius: var(--r-sm);
-  font: inherit; font-size: var(--t-sm); font-weight: 500;
-  cursor: pointer;
-  transition: background var(--fast), border-color var(--fast), transform var(--fast);
-}
-button:hover { background: var(--surface-3); border-color: var(--border-strong); }
-button:active { transform: translateY(0.5px); }
-button.primary {
-  background: linear-gradient(180deg, var(--accent), var(--accent-dim));
-  border-color: transparent; color: #fff;
-}
-button.primary:hover { filter: brightness(1.08); }
-
-/* Segmented control: how a reader slices a long list by category. A row of
-   buttons rather than a dropdown, because the available slices and the
-   current one should both be visible without opening anything. */
-.segmented {
-  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: var(--r); box-shadow: var(--e-1);
-}
-.segmented button {
-  min-height: 28px; padding: 0 11px; border: 0; background: transparent;
-  color: var(--text-dim); font-size: var(--t-sm); font-weight: 500;
-  border-radius: var(--r-sm); white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 7px;
-}
-.segmented button:hover { background: var(--surface-3); color: var(--text); }
-.segmented button[aria-pressed="true"] {
-  background: var(--surface-3); color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--border-strong), var(--e-1);
-}
-.segmented .count {
-  font-size: 10px; font-variant-numeric: tabular-nums;
-  background: var(--bg); color: var(--text-faint);
-  border-radius: 20px; padding: 1px 6px; min-width: 20px; text-align: center;
-}
-.segmented button[aria-pressed="true"] .count { color: var(--text-dim); }
-
-/* ---------- Tables ---------- */
-
-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
-table.fixed { table-layout: fixed; }
-
-thead th {
-  position: sticky; top: 0; z-index: 2;
-  text-align: left; font-weight: 600; font-size: 10px;
-  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint);
-  padding: 9px 12px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-tbody tr { transition: background var(--fast); }
-tbody tr:hover { background: var(--surface-2); }
-tbody tr:last-child td { border-bottom: 0; }
-
-/* A row group header inside the table, used when rows are grouped by
-   category rather than filtered down to one. */
-tr.groupheader td {
-  background: var(--surface-2); color: var(--text-dim);
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
-  font-weight: 650; padding: 7px 12px; position: sticky; top: 31px; z-index: 1;
-}
-
-.col-optional { display: table-cell; }
-@media (max-width: 1040px) { .col-optional { display: none; } }
-
-/* ---------- Badges, chips, callouts ---------- */
-
-.badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 8px; border-radius: 20px;
-  font-size: var(--t-xs); font-weight: 550; white-space: nowrap;
-  border: 1px solid transparent;
-}
-.badge::before {
-  content: ""; width: 5px; height: 5px; border-radius: 50%;
-  background: currentColor; flex: none;
-}
-.badge.ok   { color: var(--ok);   background: var(--ok-bg);     border-color: color-mix(in srgb, var(--ok) 26%, transparent); }
-.badge.warn { color: var(--warn); background: var(--warn-bg);   border-color: color-mix(in srgb, var(--warn) 26%, transparent); }
-.badge.bad  { color: var(--bad);  background: var(--danger-bg); border-color: color-mix(in srgb, var(--bad) 26%, transparent); }
-.badge.neutral { color: var(--text-dim); background: var(--surface-2); border-color: var(--border); }
-
-.callout {
-  border: 1px solid var(--border); border-left-width: 3px;
-  border-radius: var(--r); padding: 11px 14px; margin-bottom: 14px;
-  font-size: var(--t-sm); box-shadow: var(--e-1);
-}
-.callout-danger { border-left-color: var(--danger); background: var(--danger-bg); }
-.callout-warn   { border-left-color: var(--warn);   background: var(--warn-bg); }
-.callout-ok     { border-left-color: var(--ok);     background: var(--ok-bg); }
-
-.state { padding: 30px 16px; text-align: center; color: var(--text-faint); font-size: var(--t-sm); }
-
-dl dt { font-weight: 500; }
-
-/* The expandable detail panel under a table row. */
-.detail {
-  background: var(--surface-2);
-  box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
-  animation: reveal var(--med);
-}
-@keyframes reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  /* Entrance for expandable rows. Short, and skipped under reduced motion. */
+  --animate-reveal: reveal 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-3px); }
+    to   { opacity: 1; transform: none; }
   }
 }
 
-@media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; flex-direction: row;
-             align-items: center; gap: 4px; overflow-x: auto; padding: 10px; }
-  .sidebar .navgroup, .sidefoot { display: none; }
-  .navlink.active::before { display: none; }
-  .main { padding: 18px 16px 40px; }
-  .coverage { grid-template-columns: 1fr; }
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply dark:bg-slate-950 dark:text-slate-100;
+    font-family: var(--font-sans);
+    /* Figures in a table must not shuffle sideways as values change. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A visible focus ring is not optional: it is how anyone navigating by
+     keyboard knows where they are. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500 rounded-sm;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border bg-white p-5;
+  @apply border-slate-200/80 shadow-sm;
+  @apply dark:bg-slate-900/70 dark:border-white/10 dark:shadow-none;
+  @apply dark:backdrop-blur-xl;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5;
+  /* 40px tall: above the 44px guideline only because these are desktop
+  controls in a dense table; never go below this. */
+  @apply min-h-10 text-sm font-medium transition-colors;
+  @apply disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+}
+
+@utility callout {
+  @apply rounded-xl border px-4 py-3 text-sm;
+}
+
+@utility field {
+  @apply w-full rounded-lg border bg-white px-3 min-h-10 text-sm;
+  @apply border-slate-300 text-slate-900 placeholder:text-slate-400;
+  @apply focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
+  @apply dark:border-white/10 dark:bg-white/5 dark:text-slate-100;
+  @apply dark:placeholder:text-slate-500 dark:focus:border-brand-400;
+  transition: border-color 140ms, box-shadow 140ms;
+}
+
+@utility meter {
+  @apply h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10;
+}
+
+@utility tile {
+  @apply card relative overflow-hidden p-5;
+}
+
+@utility label {
+  @apply block text-xs font-medium mb-1.5 text-slate-600 dark:text-slate-400;
+}
+
+@utility btn-primary {
+  @apply btn text-white shadow-sm;
+  @apply bg-brand-600 hover:bg-brand-700 active:bg-brand-800;
+  @apply dark:bg-brand-500 dark:hover:bg-brand-400;
+}
+
+@utility badge-ok {
+  @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  @apply dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300;
+}
+
+@utility badge-warn {
+  @apply border-amber-200 bg-amber-50 text-amber-700;
+  @apply dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300;
+}
+
+@utility badge-bad {
+  @apply border-rose-200 bg-rose-50 text-rose-700;
+  @apply dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300;
+}
+
+@utility badge-neutral {
+  @apply border-slate-200 bg-slate-100 text-slate-600;
+  @apply dark:border-white/10 dark:bg-white/5 dark:text-slate-400;
+}
+
+@utility callout-bad {
+  @apply callout border-rose-200 bg-rose-50 text-rose-900;
+  @apply dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-200;
+}
+
+@utility card-flush {
+  @apply p-0;
+}
+
+
+/* ---------------------------------------------------------------------------
+   The page components set colours and sizes through inline styles using the
+   previous stylesheet's custom properties: 118 references across eight files.
+   Rather than rewrite all of them, the names are redefined against the new
+   palette, with a dark variant. Every inline style themes correctly and the
+   markup is left alone.
+   ------------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --t-xs: 0.75rem;
+    --t-sm: 0.8125rem;
+    --t-lg: 1.0625rem;
+    --t-num: 1.75rem;
+
+    --text:       var(--color-slate-900);
+    --text-dim:   var(--color-slate-600);
+    --muted:      var(--color-slate-500);
+    --text-faint: var(--color-slate-400);
+
+    --accent: var(--color-brand-600);
+    --ok:     var(--color-emerald-600);
+    --warn:   var(--color-amber-600);
+    --bad:    var(--color-rose-600);
+    --danger: var(--color-rose-600);
+
+    --ok-bg:     var(--color-emerald-50);
+    --warn-bg:   var(--color-amber-50);
+    --danger-bg: var(--color-rose-50);
+
+    --surface:   #ffffff;
+    --surface-2: var(--color-slate-50);
+    --border:    var(--color-slate-200);
+  }
+
+  .dark {
+    --text:       var(--color-slate-100);
+    --text-dim:   var(--color-slate-300);
+    --muted:      var(--color-slate-400);
+    --text-faint: var(--color-slate-500);
+
+    /* Lighter steps in dark mode: the 600-weight colours that read well on
+       paper go muddy against a dark surface. */
+    --accent: var(--color-brand-400);
+    --ok:     var(--color-emerald-400);
+    --warn:   var(--color-amber-400);
+    --bad:    var(--color-rose-400);
+    --danger: var(--color-rose-400);
+
+    --ok-bg:     --alpha(var(--color-emerald-500) / 12%);
+    --warn-bg:   --alpha(var(--color-amber-500) / 12%);
+    --danger-bg: --alpha(var(--color-rose-500) / 12%);
+
+    --surface:   --alpha(var(--color-white) / 5%);
+    --surface-2: --alpha(var(--color-white) / 3%);
+    --border:    --alpha(var(--color-white) / 10%);
+  }
+}
+
+@layer components {
+  /* The page's own soft wash. Two very low-opacity radials rather than a
+     single flat fill, so large empty areas are not dead grey. */
+  .app-wash {
+    background-image:
+      radial-gradient(70rem 40rem at 15% -10%, --alpha(var(--color-brand-500) / 7%), transparent 60%),
+      radial-gradient(60rem 36rem at 95% 0%, --alpha(var(--color-sky-400) / 6%), transparent 55%);
+  }
+  .dark .app-wash {
+    background-image:
+      radial-gradient(70rem 40rem at 15% -10%, --alpha(var(--color-brand-500) / 14%), transparent 60%),
+      radial-gradient(60rem 36rem at 95% 0%, --alpha(var(--color-sky-500) / 10%), transparent 55%);
+  }
+
+
+  /* Stat tiles carry a hairline of accent along the top edge so a row of
+     them reads as a set rather than four loose boxes. */
+  .tile::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-px;
+    background-image: linear-gradient(to right, transparent,
+      --alpha(var(--color-brand-500) / 55%), transparent);
+  }
+
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-slate-700;
+    @apply hover:bg-slate-50 hover:text-slate-900;
+    @apply dark:border-white/10 dark:bg-white/5 dark:text-slate-300;
+    @apply dark:hover:bg-white/10 dark:hover:text-white;
+  }
+  .btn-danger {
+    @apply btn border border-rose-200 bg-rose-50 text-rose-700;
+    @apply hover:bg-rose-100;
+    @apply dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300;
+    @apply dark:hover:bg-rose-500/20;
+  }
+
+
+  /* Every badge carries a dot as well as a colour, so status is never
+     conveyed by hue alone. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5;
+    @apply text-xs font-medium whitespace-nowrap;
+  }
+  .badge::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-current opacity-80 shrink-0;
+  }
+
+  .segmented {
+    @apply inline-flex flex-wrap gap-1 rounded-xl border p-1;
+    @apply border-slate-200 bg-slate-100/70;
+    @apply dark:border-white/10 dark:bg-white/5;
+  }
+  .segmented > button {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5;
+    @apply text-sm font-medium text-slate-600 transition-colors cursor-pointer;
+    @apply hover:text-slate-900 dark:text-slate-400 dark:hover:text-white;
+  }
+  .segmented > button[aria-pressed="true"] {
+    @apply bg-white text-slate-900 shadow-sm;
+    @apply dark:bg-white/10 dark:text-white;
+  }
+  .segmented .count {
+    @apply rounded px-1.5 py-0.5 text-[11px] font-semibold tabular-nums;
+    @apply bg-slate-200/70 text-slate-600;
+    @apply dark:bg-white/10 dark:text-slate-400;
+  }
+
+  .meter > i { @apply block h-full rounded-full transition-[width] duration-500; }
+
+  table.data { @apply w-full border-collapse text-sm; }
+  table.data thead th {
+    @apply sticky top-0 z-10 px-4 py-2.5 text-left text-[11px] font-semibold;
+    @apply uppercase tracking-wider text-slate-500 dark:text-slate-400;
+    @apply bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur;
+    @apply border-b border-slate-200 dark:border-white/10;
+  }
+  table.data tbody td {
+    @apply px-4 py-2.5 border-b border-slate-100 dark:border-white/5 align-middle;
+  }
+  table.data tbody tr:hover { @apply bg-slate-50/70 dark:bg-white/[0.03]; }
+  table.data tr.groupheader td {
+    @apply bg-slate-100/80 dark:bg-white/[0.06] py-1.5;
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  .mono { font-family: var(--font-mono); @apply text-[12.5px]; }
+
+  .callout-warn {
+    @apply callout border-amber-200 bg-amber-50 text-amber-900;
+    @apply dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200;
+  }
+  .callout-info {
+    @apply callout border-brand-200 bg-brand-50 text-brand-900;
+    @apply dark:border-brand-500/25 dark:bg-brand-500/10 dark:text-brand-200;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The page components were written against an earlier stylesheet. Rather than
+   rewrite seven pages at once (and risk breaking behaviour that is already
+   tested), those class names are redefined here in terms of the new system.
+   Every page picks up the new look; the markup stays put.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .pagehead {
+    @apply mb-6 flex flex-wrap items-start justify-between gap-4;
+  }
+  .pagehead h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .pagehead p {
+    @apply mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400;
+  }
+
+  .toolbar {
+    @apply mb-4 flex flex-wrap items-center gap-2.5;
+  }
+  .toolbar select { @apply field w-auto min-w-40; }
+
+  .state {
+    @apply p-10 text-center text-sm text-slate-500 dark:text-slate-400;
+  }
+  .muted { @apply text-slate-500 dark:text-slate-400; }
+  .num   { @apply text-right tabular-nums; }
+
+  /* Hidden on narrow screens: these columns are useful, not essential. */
+  .col-optional { @apply hidden md:table-cell; }
+
+  .detail {
+    @apply bg-slate-50 dark:bg-white/[0.03];
+    animation: var(--animate-reveal);
+  }
+
+  /* The fixed-layout table. Named `gridtable`, not `fixed`: `fixed` is
+     Tailwind's position utility, so the old name took the table out of flow
+     and sized it to the viewport rather than to its card. */
+  table.gridtable {
+    @apply w-full table-fixed border-collapse text-sm;
+  }
+  table.gridtable thead th {
+    @apply sticky top-0 z-10 px-4 py-2.5 text-left text-[11px] font-semibold;
+    @apply uppercase tracking-wider text-slate-500 dark:text-slate-400;
+    @apply bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur;
+    @apply border-b border-slate-200 dark:border-white/10;
+  }
+  table.gridtable tbody td {
+    @apply px-4 py-2.5 align-middle break-words;
+    @apply border-b border-slate-100 dark:border-white/5;
+  }
+  table.gridtable tbody tr:hover { @apply bg-slate-50/70 dark:bg-white/[0.03]; }
+  table.gridtable tr.groupheader td {
+    @apply bg-slate-100/80 dark:bg-white/[0.06] py-1.5;
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-slate-500 dark:text-slate-400;
+  }
+  table.gridtable select, table.data select { @apply field w-full; }
+
+  /* Plain tables inside cards (recent activity, risk bands). */
+  .card table:not(.gridtable):not(.data) { @apply w-full text-sm; }
+  .card table:not(.gridtable):not(.data) td {
+    @apply px-3 py-2 border-b border-slate-100 dark:border-white/5;
+  }
+
+  .coverage { @apply grid gap-4 sm:grid-cols-3; }
+  .coverage .label, .tiles .label {
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-slate-500 dark:text-slate-400 mb-0;
+  }
+  .coverage .n, .tiles .n { @apply mt-1 text-3xl font-semibold tracking-tight; }
+  .coverage .sub, .tiles .sub {
+    @apply mt-1 text-xs text-slate-500 dark:text-slate-400;
+  }
+  .bar { @apply meter mt-3; }
+  .bar > i { @apply block h-full rounded-full bg-brand-500 transition-[width] duration-500; }
+  .bar.ok > i   { @apply bg-emerald-500; }
+  .bar.warn > i { @apply bg-amber-500; }
+  .bar.bad > i  { @apply bg-rose-500; }
+
+  .tiles { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4; }
+  .tiles > div, .coverage > div { @apply tile; }
+
+  .card h3 { @apply text-sm font-semibold mb-2; }
+  .card > p { @apply text-sm text-slate-600 dark:text-slate-400; }
+}
+
+/* The remaining class names the pages actually use. Enumerated from the
+   markup rather than guessed: the first pass scoped .n and .sub under
+   .coverage, but the stat tiles use .stat, so they fell through unstyled. */
+@layer components {
+  /* Legacy grid helpers. Tailwind supplies `grid`; the column counts were
+     this stylesheet's own. */
+  .grid.cols-2 { @apply sm:grid-cols-2; }
+  .grid.cols-4 { @apply sm:grid-cols-2 lg:grid-cols-4; }
+  .grid.cols-2, .grid.cols-4 { @apply gap-4; }
+
+  .stat .n, .n { @apply mt-1 text-3xl font-semibold tracking-tight; }
+  .stat .sub, .sub { @apply mt-1 text-xs text-slate-500 dark:text-slate-400; }
+  .card.stat { @apply tile; }
+  .stat .label {
+    @apply text-[11px] font-semibold uppercase tracking-wider mb-0;
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  /* The sentence under the coverage figures that names the shortfall. */
+  .gap {
+    @apply mt-4 rounded-xl border px-4 py-3 text-sm;
+    @apply border-amber-200 bg-amber-50 text-amber-900;
+    @apply dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200;
+  }
+
+  .hint { @apply mt-1 text-xs text-slate-500 dark:text-slate-400; }
+  .error {
+    @apply rounded-lg border px-3 py-2 text-sm;
+    @apply border-rose-200 bg-rose-50 text-rose-700;
+    @apply dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300;
+  }
+  .primary { @apply btn-primary; }
+  .callout-danger { @apply callout-bad; }
+
+  /* Badges written as two classes in page markup, rather than through the
+     Badge component. Same tones, so the two spellings cannot drift. */
+  .badge.ok      { @apply badge-ok; }
+  .badge.warn    { @apply badge-warn; }
+  .badge.bad     { @apply badge-bad; }
+  .badge.neutral { @apply badge-neutral; }
+
+  /* The sign-in page: one centred card on the wash. */
+  .login {
+    @apply mx-auto mt-24 w-full max-w-sm;
+  }
+  .login form { @apply card p-6 space-y-4; }
+  .login h1 { @apply text-xl font-semibold tracking-tight; }
+  .login input, .login select { @apply field; }
+  .login label { @apply label; }
+  .login button { @apply btn-primary w-full; }
 }

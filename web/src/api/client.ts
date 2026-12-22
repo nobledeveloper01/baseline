@@ -1,5 +1,12 @@
 import type {
-  Dashboard, Risk, ControlAdoption, Evidence, FrameworkSummary, SessionUser,
+  ControlAdoption,
+  Dashboard,
+  Evidence,
+  FrameworkSummary,
+  ManagedUser,
+  Risk,
+  RoleOption,
+  SessionUser,
 } from "./types";
 
 const BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:3999";
@@ -122,6 +129,20 @@ export const api = {
     );
     return request<{ evidences: Evidence[] }>(`/evidences${q.size ? `?${q}` : ""}`);
   },
+
+  users: () => request<{ users: ManagedUser[]; roles: RoleOption[] }>("/users"),
+
+  inviteUser: (body: { name: string; email: string; role: string; password: string }) =>
+    request<{ user: ManagedUser }>("/users", {
+      method: "POST",
+      body: JSON.stringify({ user: body }),
+    }),
+
+  updateUser: (id: number, body: { role?: string; active?: boolean }) =>
+    request<{ user: ManagedUser }>(`/users/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ user: body }),
+    }),
 
   frameworks: () => request<{ frameworks: FrameworkSummary[] }>("/frameworks"),
 };

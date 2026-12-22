@@ -271,3 +271,19 @@ export interface ConnectorSummary {
     error: string | null;
   }[];
 }
+
+export interface ManagedUser {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+  active: boolean;
+  deactivated_on: string | null;
+  last_seen_at: string | null;
+  is_you: boolean;
+}
+
+export interface RoleOption {
+  value: Role;
+  description: string;
+}

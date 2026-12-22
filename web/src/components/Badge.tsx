@@ -1,52 +1,40 @@
 /**
- * Status pills.
- *
- * The tone is derived from the value rather than passed in, so the same
- * status cannot appear green on one page and amber on another. Each badge
- * carries a dot as well as a colour — the dot is drawn by CSS from the text
- * colour — because colour alone is not a safe way to carry meaning.
+ * Tone is derived from the value, never passed in, so the same status cannot
+ * be green on one page and amber on another.
  */
 const TONE: Record<string, "ok" | "warn" | "bad" | "neutral"> = {
-  // Control and clause status
-  implemented: "ok",
-  established: "ok",
-  verified: "ok",
-  partial: "warn",
-  in_progress: "warn",
-  not_implemented: "bad",
-  not_started: "bad",
-  not_applicable: "neutral",
-  // Risk severity
-  low: "ok",
-  medium: "warn",
-  moderate: "warn",
-  high: "bad",
-  critical: "bad",
-  // Evidence and connector state
-  live: "ok",
-  healthy: "ok",
-  unverifiable: "warn",
-  stale: "warn",
-  expired: "bad",
-  orphaned: "bad",
-  missing: "bad",
-  disabled: "neutral",
-  never_run: "neutral",
-  // Crosswalk relations
-  equivalent: "ok",
-  supports: "neutral",
-  evidences: "neutral",
-  satisfies: "ok",
+  implemented: "ok", verified: "ok", established: "ok", reporting: "ok",
+  active: "ok", admin: "ok", low: "ok", equivalent: "ok", satisfies: "ok",
+
+  partial: "warn", in_progress: "warn", medium: "warn", moderate: "warn",
+  stale: "warn", contributor: "warn", supports: "warn",
+
+  not_implemented: "bad", not_started: "bad", high: "bad", critical: "bad",
+  missing: "bad", orphaned: "bad", overdue: "bad", inactive: "bad",
+  stopped_reporting: "bad",
+
+  not_applicable: "neutral", auditor: "neutral", evidences: "neutral",
 };
 
+// Written out in full rather than composed as `badge-${tone}`. Tailwind
+// generates only the class names it can see as literal strings in the
+// source, so an interpolated name compiles to nothing at all: the badge
+// renders with a bare border and no colour.
+const CLASS = {
+  ok: "badge badge-ok",
+  warn: "badge badge-warn",
+  bad: "badge badge-bad",
+  neutral: "badge badge-neutral",
+} as const;
+
 export function Badge({ value, label }: { value: string; label?: string }) {
-  const tone = TONE[value] ?? "neutral";
   return (
-    <span className={`badge ${tone}`}>{label ?? value.replace(/_/g, " ")}</span>
+    <span className={CLASS[TONE[value] ?? "neutral"]}>
+      {label ?? value.replace(/_/g, " ")}
+    </span>
   );
 }
 
-export function YesNo({ value, yes = "yes", no = "no" }:
-  { value: boolean; yes?: string; no?: string }) {
-  return <span className={`badge ${value ? "ok" : "neutral"}`}>{value ? yes : no}</span>;
+export function YesNo({ value, yes, no }: { value: boolean; yes: string; no: string }) {
+  return <span className={`badge ${value ? "badge-ok" : "badge-bad"}`}>{value ? yes : no}</span>;
 }

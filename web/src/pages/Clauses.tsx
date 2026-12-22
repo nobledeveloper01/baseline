@@ -282,7 +282,7 @@ export function Clauses() {
         established or verified. Expand a row for guidance.
       </p>
 
-      <table className="fixed">
+      <table className="gridtable">
         <thead>
           <tr>
             <th style={{ width: "14%" }}>Clause</th>

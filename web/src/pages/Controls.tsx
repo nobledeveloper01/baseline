@@ -163,7 +163,7 @@ export function Controls() {
         {isLoading ? (
           <div className="state">Loading…</div>
         ) : (
-          <table className="fixed">
+          <table className="gridtable">
             <thead>
               <tr>
                 <th style={{ width: "17%" }}>Control</th>
